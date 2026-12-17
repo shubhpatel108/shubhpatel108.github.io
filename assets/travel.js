@@ -69,10 +69,22 @@ $('#overlay-marks').innerHTML =
       : `<circle class="tack__shadow" cx="${c.x + 1.5}" cy="${c.y + 2.5}" r="${i ? 5 : 7}"/><circle class="tack" cx="${c.x}" cy="${c.y}" r="${i ? 5 : 7}"/>`;
     return `<g class="spot${c.park ? ' spot--park' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.n)}, ${esc(c.lm)}">
     <circle class="spot__glow" cx="${c.ix}" cy="${c.iy}" r="${s * .72}"/>
-    <use href="#i-${c.k}" x="${c.ix - s / 2}" y="${c.iy - s / 2}" width="${s}" height="${s}"/>
+    <g transform="translate(${c.ix} ${c.iy})"><g class="spot__ic"><use href="#i-${c.k}" x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}"/></g></g>
     ${mark}
     <text class="spot__name" x="${c.ix}" y="${c.iy + s / 2 + (c.park ? 9 : 12)}">${esc(c.park ? c.n : c.n)}</text></g>`;
   }).join('');
+
+// states: name appears on hover
+fetch('assets/us-states.json').then(r => r.json()).then(states => {
+  const tip = $('#state-tip'), t = tip.querySelector('text');
+  $('#states').innerHTML = states.map(s => `<path d="${s.d}" data-n="${esc(s.n)}" data-x="${s.x}" data-y="${s.y}"/>`).join('');
+  $('#states').addEventListener('pointerover', e => {
+    const p = e.target.closest('path'); if (!p) return;
+    t.textContent = p.dataset.n; t.setAttribute('x', p.dataset.x); t.setAttribute('y', p.dataset.y);
+    tip.classList.add('is-on');
+  });
+  $('#states').addEventListener('pointerleave', () => tip.classList.remove('is-on'));
+}).catch(() => {});
 
 // ledger
 const row = (c, i) => `<li><button data-i="${i}"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-${c.k}"/></svg><span><b>${esc(c.n)}</b><small>${esc(c.lm)}</small></span><em>${esc(c.st)}</em></button></li>`;

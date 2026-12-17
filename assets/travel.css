@@ -40,7 +40,7 @@
 
 .spot { cursor: pointer; outline: none; }
 .spot__glow { fill: url(#glow); }
-.spot use { transition: transform .2s ease; transform-box: fill-box; transform-origin: center; }
+.spot__ic { transition: transform .2s ease; }
 .park-dot { fill: #2f5d46; stroke: #f3eada; stroke-width: 1; }
 .leader--park { stroke: #2f5d46; }
 .tack { fill: url(#brass); stroke: #5a3e0c; stroke-width: .6; }
@@ -48,7 +48,7 @@
 .spot__name { font-size: 13px; text-anchor: middle; paint-order: stroke; stroke: #f1e6cb; stroke-width: 4px; opacity: 0; transition: opacity .2s; }
 .spot:hover .spot__name, .spot:focus-visible .spot__name, .spot.is-on .spot__name { opacity: 1; }
 .spot--park .spot__name { opacity: 1; font-size: 11px; font-style: italic; fill: #2f5d46; }
-.spot:hover use, .spot:focus-visible use, .spot.is-on use { transform: scale(1.15); }
+.spot:hover .spot__ic, .spot:focus-visible .spot__ic, .spot.is-on .spot__ic { transform: scale(1.15); }
 .spot:hover .tack, .spot.is-on .tack { fill: #7a1f1f; }
 
 /* brass plaque */
@@ -151,3 +151,11 @@
 .pc--park .pc__art { background: radial-gradient(circle at 50% 40%, #f4f6ec, #cfdcc5); }
 .pc--park .pc__stamp, .pc--park .pc__year { color: #2f5d46; }
 .pc--park .pc__mark { border-color: rgba(47, 93, 70, .55); color: rgba(47, 93, 70, .75); }
+
+/* states: hover to read the name */
+.overlay .sea, .overlay .ship, .overlay .rose, .overlay .inset-label, .route, .leader { pointer-events: none; }
+#states path { fill: transparent; stroke: transparent; transition: fill .15s; }
+#states path:hover { fill: rgba(122, 31, 31, .10); stroke: rgba(122, 31, 31, .55); stroke-width: 1; }
+#state-tip { pointer-events: none; opacity: 0; transition: opacity .15s; }
+#state-tip.is-on { opacity: 1; }
+#state-tip text { font-family: "IM Fell English SC", Georgia, serif; font-size: 15px; letter-spacing: .08em; text-anchor: middle; dominant-baseline: middle; fill: #2b1f10; paint-order: stroke; stroke: #f1e6cb; stroke-width: 5px; stroke-linejoin: round; }
