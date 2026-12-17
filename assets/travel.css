@@ -1,42 +1,36 @@
-/* Travel board page: a framed antique map on a dark green wall */
-.travel { background: #13231c; }
-.travel .nav { background: color-mix(in srgb, #13231c 88%, transparent); border-bottom-color: #ffffff1a; }
-.travel .nav__mark, .travel .nav__links a { color: #e9e1cf; }
-.travel .nav__links a.is-active { color: #e0c27c; }
-.travel .btn--small { background: #e0c27c; border-color: #e0c27c; color: #1d2a22; }
+/* Travel board page: the whole page is the sheet of parchment the map is printed on */
+.travel {
+  --ink: #2b1f10; --sepia: #6b5434; --oxblood: #7a1f1f;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 30%, #f3eada 0, #efe4c9 45%, transparent 75%),
+    radial-gradient(ellipse 120% 100% at 50% 40%, transparent 55%, rgba(120, 90, 40, .18) 100%),
+    #efe4c9;
+}
+.travel .nav { background: color-mix(in srgb, #efe4c9 88%, transparent); border-bottom-color: #c9b78f; }
+.travel .nav__mark, .travel .nav__links a { color: var(--ink); }
+.travel .nav__links a.is-active { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+.travel .btn--small { background: var(--ink); border-color: var(--ink); color: #efe4c9; }
 
 .wall {
-  color: #efe3c8;
-  padding: clamp(36px, 5vw, 72px) max(4vw, 16px) clamp(48px, 6vw, 96px);
-  background: radial-gradient(ellipse 70% 50% at 50% 28%, #2f4c3e 0, #1d3329 55%, #13231c 100%);
+  color: var(--ink);
+  padding: clamp(32px, 4vw, 56px) max(4vw, 16px) clamp(48px, 6vw, 96px);
 }
-.wall__head { max-width: 1240px; margin: 0 auto clamp(24px, 3vw, 40px); }
-.wall__head h1 { font: 500 clamp(40px, 6vw, 68px)/1 "Cormorant Garamond", Georgia, serif; letter-spacing: -.01em; }
-.wall__head h1 i { color: #e0c27c; }
-.wall__head p { margin-top: 10px; color: #b9c4b6; max-width: 56ch; }
 
-/* gilt frame, mat and paper */
-.frame {
-  max-width: 1240px; margin: 0 auto;
-  padding: clamp(8px, 1.5vw, 18px);
-  background: linear-gradient(135deg, #8a6a2f, #e6c77a 22%, #a5813c 45%, #f3dc98 62%, #8d6b2c 85%, #c9a457);
-  box-shadow: 0 50px 70px -36px #000, 0 0 0 1px #5d4518, inset 0 0 0 1px #fff3;
-}
-.mat { background: #f4ecda; padding: clamp(10px, 2.4vw, 34px); box-shadow: inset 0 0 0 1px #c9b78f, inset 3px 3px 10px rgba(0, 0, 0, .25); }
-.paper {
-  position: relative; padding: clamp(10px, 2vw, 24px) clamp(8px, 1.8vw, 22px) clamp(8px, 1.6vw, 18px);
-  background: radial-gradient(ellipse at 50% 45%, #f2e8cf 35%, #dcc79c 100%);
-  border: 1px solid #6b5434; outline: 3px double #6b5434; outline-offset: -9px;
-}
-.cartouche { text-align: center; color: #3e2f1c; margin: 6px auto 4px; }
-.cartouche b { display: block; font: 400 clamp(18px, 3vw, 34px)/1.1 "IM Fell English SC", Georgia, serif; letter-spacing: .04em; }
-.cartouche i { display: block; margin-top: 2px; font: italic 400 clamp(13px, 1.6vw, 18px)/1.3 "IM Fell English", Georgia, serif; }
+/* no frame: the map sits straight on the page */
+.frame { max-width: 1240px; margin: 0 auto; }
+.mat, .paper { position: relative; }
+.cartouche { text-align: center; color: #3e2f1c; margin: 10px auto 0; }
+.cartouche h1 { font: 400 clamp(26px, 4.4vw, 52px)/1.05 "IM Fell English SC", Georgia, serif; letter-spacing: .04em; }
+.cartouche p { margin-top: 8px; font-size: 15px; color: var(--sepia); }
+.cartouche i { display: block; margin-top: 4px; font: italic 400 clamp(15px, 1.8vw, 21px)/1.3 "IM Fell English", Georgia, serif; }
 .cartouche::after { content: "❦"; display: block; font-size: 16px; color: #7a5a3a; margin-top: 2px; }
 
 .chart { position: relative; }
 .chart img { width: 100%; height: auto; }
 .overlay { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .overlay text { font-family: "IM Fell English", Georgia, serif; fill: #3e2f1c; }
+.inset-label { font-size: 12px; font-style: italic; text-anchor: middle; }
 .sea text { font-size: 17px; font-style: italic; letter-spacing: .25em; fill: #6b5a40; }
 .ship, .rose { fill: none; stroke: #3e2f1c; stroke-width: 1; stroke-linejoin: round; }
 .ship path[fill], .rose path { stroke-width: .6; }
@@ -55,7 +49,7 @@
 
 /* brass plaque */
 .plaque {
-  width: fit-content; margin: 34px auto 0; display: flex; gap: 34px; padding: 14px 30px;
+  width: fit-content; margin: 22px auto 0; display: flex; gap: 34px; padding: 14px 30px;
   color: #3a2a0e; background: linear-gradient(135deg, #a07c35, #f0d690 40%, #b8924a 70%, #e7c97e);
   box-shadow: 0 8px 18px -8px #000, inset 0 0 0 1px #fff5;
 }
@@ -65,19 +59,19 @@
 
 /* ledger of postcards */
 .ledger-wrap { max-width: 1240px; margin: clamp(48px, 6vw, 80px) auto 0; }
-.ledger-wrap h2 { font: 500 clamp(30px, 4vw, 44px)/1 "Cormorant Garamond", Georgia, serif; padding-bottom: 14px; border-bottom: 1px solid #e0c27c55; margin-bottom: 8px; }
+.ledger-wrap h2 { font: 500 clamp(30px, 4vw, 44px)/1 "Cormorant Garamond", Georgia, serif; padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 8px; }
 .ledger { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 32px; }
 .ledger button {
   all: unset; box-sizing: border-box; width: 100%; cursor: pointer;
   display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center;
-  padding: 12px 0; border-bottom: 1px solid #ffffff14;
+  padding: 12px 0; border-bottom: 1px solid #c9b78f;
 }
-.ledger svg { width: 44px; height: 44px; padding: 4px; border-radius: 50%; background: #f1e6cb; }
-.ledger b { display: block; font: 400 20px/1.1 "IM Fell English", Georgia, serif; color: #efe3c8; transition: color .15s; }
-.ledger small { font-size: 13px; color: #9fb09c; }
-.ledger em { font: normal 12px/1 Inter, sans-serif; color: #8fa08c; }
-.ledger button:hover b, .ledger button:focus-visible b { color: #e0c27c; }
-.ledger button:focus-visible { outline: 2px solid #e0c27c; outline-offset: 2px; }
+.ledger svg { width: 44px; height: 44px; padding: 4px; border-radius: 50%; background: #f8f1df; box-shadow: 0 0 0 1px #c9b78f; }
+.ledger b { display: block; font: 400 20px/1.1 "IM Fell English", Georgia, serif; color: var(--ink); transition: color .15s; }
+.ledger small { font-size: 13px; color: var(--sepia); }
+.ledger em { font: normal 12px/1 Inter, sans-serif; color: var(--sepia); }
+.ledger button:hover b, .ledger button:focus-visible b { color: var(--oxblood); }
+.ledger button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
 
 /* the postcard */
 .pc { border: 0; padding: 0; background: transparent; width: min(92vw, 760px); overflow: visible; }
@@ -121,7 +115,8 @@
 .pc__bar button:hover { background: #e0c27c; color: #1d2a22; }
 .pc__bar form { position: absolute; top: -54px; right: 0; }
 
-.footer--slim { margin-top: 0; padding: 0 0 32px; background: #13231c; color: #e9e1cf; }
+.footer--slim { margin-top: 0; padding: 0 0 32px; background: transparent; color: var(--ink); }
+.footer--slim .footer__base { border-top-color: #c9b78f; }
 .footer--slim .footer__base { margin-top: 0; }
 
 @media (max-width: 700px) {

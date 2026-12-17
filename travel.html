@@ -28,15 +28,10 @@
   </header>
 
   <main class="wall">
-    <div class="wall__head">
-      <h1>Places I've <i>pinned</i></h1>
-      <p>Cities across the United States, each with its landmark. Click any one to turn over its postcard.</p>
-    </div>
-
     <figure class="frame">
       <div class="mat">
         <div class="paper">
-          <div class="cartouche"><b>The United States of America</b><i>Places visited, from Seattle</i></div>
+          <header class="cartouche"><h1>The United States of America</h1><i>Places visited, from Seattle</i><p>Click any city to turn over its postcard.</p></header>
           <div class="chart">
             <img src="assets/travel-map.svg" alt="Antique-style map of the United States with mountains and rivers; visited states are tinted and each visited city has a brass tack and a landmark drawing" width="975" height="610">
             <svg class="overlay" viewBox="0 0 975 610">
@@ -45,7 +40,7 @@
                 <text transform="translate(948 420) rotate(-72)">Atlantic Ocean</text>
                 <text x="660" y="598">Gulf of Mexico</text>
               </g>
-              <g class="ship" transform="translate(905 455)">
+              <g class="ship" transform="translate(845 445)">
                 <path d="M4 30h48l-6 8H12z" fill="#7a5a3a"/>
                 <path d="M20 30V6M34 30V9"/>
                 <path d="M21 8q9 6 0 19zM35 11q8 5 0 16z" fill="#fbf6e9"/>
@@ -59,6 +54,7 @@
                 <path d="M0-46-5-5 0 0ZM0 46 5 5 0 0ZM46 0 5-5 0 0ZM-46 0-5 5 0 0Z" fill="#f1e6cb"/>
                 <text y="-50" text-anchor="middle">N</text>
               </g>
+              <text class="inset-label" x="892" y="589">Puerto Rico</text>
               <g id="overlay-marks"></g>
             </svg>
           </div>
@@ -68,7 +64,7 @@
 
     <div class="plaque">
       <div><b id="n-cities">20</b><span>cities</span></div>
-      <div><b><span id="n-states">15</span><small> of 50</small></b><span>states, plus DC</span></div>
+      <div><b><span id="n-states">15</span><small> of 50</small></b><span id="n-plus">states, plus DC</span></div>
     </div>
 
     <section class="ledger-wrap" aria-labelledby="ledger-title">
