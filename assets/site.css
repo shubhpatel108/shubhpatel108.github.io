@@ -376,3 +376,23 @@ p.links { margin-left: 0; }
 .footer--plain { margin-top: 96px; padding: 0 0 40px; background: transparent; color: var(--ink); }
 .footer--plain .footer__base { margin-top: 0; border-top-color: var(--rule); }
 .footer--plain .socials a { color: var(--ink-2); opacity: 1; }
+
+/* ── Social icons: quiet circles that take the brand colour on hover ── */
+.socials { align-items: center; }
+.socials .social {
+  width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 50%;
+  color: var(--ink-2); border: 1px solid var(--rule); opacity: 1;
+  transition: color .2s, border-color .2s, background-color .2s, transform .2s;
+}
+.socials .social::after { content: none; }
+.socials .social svg { width: 17px; height: 17px; fill: currentColor; }
+.socials .social:hover, .socials .social:focus-visible {
+  color: var(--brand, var(--accent)); border-color: color-mix(in srgb, var(--brand, var(--accent)) 55%, transparent);
+  background: color-mix(in srgb, var(--brand, var(--accent)) 9%, transparent); transform: translateY(-2px);
+}
+.socials:has(.social) { gap: 10px; }
+.footer .socials .social { color: inherit; border-color: color-mix(in srgb, currentColor 30%, transparent); opacity: .85; }
+.footer .socials .social:hover { opacity: 1; color: var(--brand); border-color: currentColor; }
+.footer:not(.footer--plain):not(.footer--slim) .socials .social[style*="var(--ink)"]:hover { color: #fb923c; }
+.footer--plain .socials .social, .footer--slim .socials .social { color: var(--ink-2); border-color: var(--rule); }
+.socials a[href="index.html"]::after { content: none; }

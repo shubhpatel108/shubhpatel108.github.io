@@ -7,9 +7,6 @@
     radial-gradient(ellipse 120% 100% at 50% 40%, transparent 55%, rgba(120, 90, 40, .18) 100%),
     #efe4c9;
 }
-.travel .nav { background: color-mix(in srgb, #efe4c9 88%, transparent); border-bottom-color: #c9b78f; }
-.travel .nav__mark, .travel .nav__links a { color: var(--ink); }
-.travel .nav__links a.is-active { color: var(--oxblood); text-decoration-color: var(--oxblood); }
 .travel .btn--small { background: var(--ink); border-color: var(--ink); color: #efe4c9; }
 
 .wall {
@@ -39,13 +36,14 @@
 .leader { stroke: #6b5434; stroke-width: .8; stroke-dasharray: 2 2; }
 
 .spot { cursor: pointer; outline: none; }
+.spot__name:not([text-anchor]) { text-anchor: middle; }
 .spot__glow { fill: url(#glow); }
 .spot__ic { transition: transform .2s ease; }
 .park-dot { fill: #2f5d46; stroke: #f3eada; stroke-width: 1; }
 .leader--park { stroke: #2f5d46; }
 .tack { fill: url(#brass); stroke: #5a3e0c; stroke-width: .6; }
 .tack__shadow { fill: #000; opacity: .28; }
-.spot__name { font-size: 13px; text-anchor: middle; paint-order: stroke; stroke: #f1e6cb; stroke-width: 4px; opacity: 0; transition: opacity .2s; }
+.spot__name { font-size: 13px; paint-order: stroke; stroke: #f1e6cb; stroke-width: 4px; opacity: 0; transition: opacity .2s; }
 .spot:hover .spot__name, .spot:focus-visible .spot__name, .spot.is-on .spot__name { opacity: 1; }
 .spot--park .spot__name { opacity: 1; font-size: 11px; font-style: italic; fill: #2f5d46; }
 .spot:hover .spot__ic, .spot:focus-visible .spot__ic, .spot.is-on .spot__ic { transform: scale(1.15); }
