@@ -129,10 +129,19 @@ strong { font-weight: 600; }
 .badge__sub { font-size: 13px; color: var(--muted); }
 
 /* ── Stats ── */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding: 64px 0 24px; }
-.stat { display: grid; gap: 8px; align-content: start; }
-.stat__num { font: 400 clamp(44px, 5vw, 60px)/1 var(--serif); letter-spacing: -.02em; }
-.stat__label { font-size: 14px; color: var(--ink-2); max-width: 24ch; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 56px 0 8px; }
+.stat {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 28px;
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s;
+}
+.stat::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); transform: scaleX(.18); transform-origin: left; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.stat__kicker { font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.stat__num { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .22em; font: 400 clamp(52px, 5.4vw, 72px)/1 var(--serif); letter-spacing: -.02em; margin-top: 6px; }
+.stat__num em { font-size: .46em; letter-spacing: 0; color: var(--accent); }
+.stat__label { font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 26ch; margin-top: auto; padding-top: 6px; }
+.stat:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 40%, var(--rule)); box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--accent) 45%, transparent); }
+.stat:hover::before { transform: scaleX(1); }
 
 /* ── Sections ── */
 .section { padding: 96px 0 0; }
@@ -396,3 +405,10 @@ p.links { margin-left: 0; }
 .footer:not(.footer--plain):not(.footer--slim) .socials .social[style*="var(--ink)"]:hover { color: #fb923c; }
 .footer--plain .socials .social, .footer--slim .socials .social { color: var(--ink-2); border-color: var(--rule); }
 .socials a[href="index.html"]::after { content: none; }
+@media (max-width: 560px) {
+  .stats { gap: 10px; }
+  .stat { padding: 20px 18px 22px; }
+  .stat__num { flex-direction: column; align-items: flex-start; font-size: 46px; }
+  .stat__num em { font-size: 24px; margin-top: 4px; }
+  .stat__label { font-size: 13px; }
+}
