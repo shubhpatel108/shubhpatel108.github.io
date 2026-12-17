@@ -465,3 +465,82 @@ p.links { margin-left: 0; }
 @media (max-width: 420px) { .seal__art { width: 124px; height: 124px; } .seal__title { font-size: 19px; } .seal__sub { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .seal { animation: none; } .seal__art, .seal__ring { transition: none; } .seal:hover .seal__ring { transform: none; } }
 .page-lede { font: italic 400 clamp(20px, 2.2vw, 26px)/1.35 var(--serif); color: var(--ink-2); max-width: 40ch; margin: -8px 0 36px; }
+
+/* ── Hero as one composed board ── */
+.hero.bento {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch;
+  padding: 40px 0 0;
+}
+.tile { border-radius: 26px; border: 1px solid var(--rule); background: var(--card); position: relative; overflow: hidden; }
+.tile__label { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+
+.tile--intro {
+  grid-column: span 8; padding: clamp(32px, 5vw, 64px); gap: 28px; align-content: end; min-height: 480px;
+  background:
+    radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 13%, transparent) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    var(--card);
+}
+.tile--intro .hero__name { font-size: clamp(56px, 8.4vw, 124px); }
+.tile--intro::before {
+  content: ""; position: absolute; top: clamp(28px, 4vw, 48px); left: clamp(32px, 5vw, 64px);
+  width: 56px; height: 3px; border-radius: 3px; background: var(--accent);
+}
+
+.tile--portrait { grid-column: span 4; margin: 0; min-height: 480px; }
+.tile--portrait::after { content: none; }
+.tile--portrait img {
+  position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0;
+  object-fit: cover; object-position: 50% 20%; filter: grayscale(.2) contrast(1.03);
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s;
+}
+.tile--portrait:hover img { transform: scale(1.04); filter: none; }
+.tile--portrait figcaption {
+  position: absolute; inset: auto 0 0; padding: 60px 22px 18px;
+  font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #f5f1ea;
+  background: linear-gradient(transparent, rgba(16, 14, 12, .62));
+}
+
+.tile--creds {
+  grid-column: span 12; padding: 30px clamp(24px, 4vw, 48px) 40px;
+  background:
+    radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    #171614;
+  border-color: #171614;
+  --seal-face: #f5f1ea; --seal-ink: #171614; --seal-title: #f5f1ea; --seal-sub: #a39d92;
+}
+.tile--creds .tile__label { color: #a39d92; }
+.tile--creds .seals { margin-top: 26px; }
+.tile--creds .seal__face { fill: var(--seal-face); stroke: transparent; }
+.tile--creds .seal__core, .tile--creds .seal__ring text { fill: var(--seal-ink); }
+.tile--creds .seal__inner { stroke: color-mix(in srgb, var(--seal-ink) 30%, transparent); }
+.tile--creds .seal__edge { stroke: color-mix(in srgb, var(--seal-face) 35%, transparent); }
+.tile--creds .seal__title { color: var(--seal-title); }
+.tile--creds .seal__sub { color: var(--seal-sub); }
+.tile--creds .seal__art { filter: drop-shadow(0 12px 22px rgba(0,0,0,.45)); }
+.tile--creds .seal:hover .seal__art { filter: drop-shadow(0 16px 30px color-mix(in srgb, var(--accent) 45%, transparent)); }
+.tile--creds .seal:hover .seal__face { fill: var(--accent); }
+.tile--creds .seal:hover .seal__core, .tile--creds .seal:hover .seal__ring text { fill: #fff; }
+@media (prefers-color-scheme: dark) {
+  .tile--creds { background: radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), #0b0a09; border-color: var(--rule); }
+}
+
+.bento .stat { grid-column: span 3; border-radius: 26px; }
+
+/* Full-bleed bands give the page chapters */
+#recognition, #projects, #gallery {
+  margin-top: 96px; padding-bottom: 96px;
+  background: var(--paper-2); box-shadow: 0 0 0 100vmax var(--paper-2); clip-path: inset(0 -100vmax);
+}
+
+@media (max-width: 980px) {
+  .tile--intro { grid-column: span 12; min-height: 0; }
+  .tile--portrait { grid-column: span 12; min-height: 340px; order: -1; }
+  .bento .stat { grid-column: span 6; }
+}
+@media (max-width: 560px) {
+  .hero.bento { gap: 10px; padding-top: 20px; }
+  .tile { border-radius: 20px; }
+  .tile--portrait { min-height: 300px; }
+}
+@media (max-width: 980px) { .tile--intro::before { display: none; } }

@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=20261217e">
+  <link rel="stylesheet" href="assets/site.css?v=20261217f">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -129,8 +129,8 @@
 
   <main id="main">
     <!-- ───────────── Hero ───────────── -->
-    <section class="hero wrap">
-      <div class="hero__text">
+    <section class="hero bento wrap" aria-label="Introduction">
+      <div class="tile tile--intro hero__text">
         <h1 class="hero__name">Shubham <em>Patel</em></h1>
         <p class="hero__lede">
           I build the large-scale systems that keep software trustworthy.
@@ -146,14 +146,13 @@
           <li><a class="social" href="https://www.youtube.com/channel/UC2Bts3E1A5ww4CsJzrksQtg" target="_blank" rel="me noopener" style="--brand: #ff0000" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
         </ul>
       </div>
-      <figure class="hero__portrait">
+      <figure class="tile tile--portrait hero__portrait">
         <img src="logos/profilepic.png" alt="Portrait of Shubham Patel" width="283" height="290">
+        <figcaption>Seattle, WA</figcaption>
       </figure>
-    </section>
-
-    <!-- ───────────── Distinctions strip ───────────── -->
-    <section class="wrap" aria-label="Distinctions">
-      <ul class="seals">
+      <div class="tile tile--creds" aria-label="Credentials">
+        <p class="tile__label">Credentials</p>
+        <ul class="seals">
         <li class="seal" style="--i:0">
           <svg class="seal__art" viewBox="0 0 120 120" aria-hidden="true">
             <defs><path id="seal-ring-0" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
@@ -207,26 +206,23 @@
           <p class="seal__sub">British Computer Society</p>
         </li>
       </ul>
-    </section>
-
-    <!-- ───────────── Numbers ───────────── -->
-    <section class="wrap stats" aria-label="Impact at a glance">
-      <div class="stat">
+      </div>
+      <div class="tile stat">
         <span class="stat__kicker">Apple</span>
         <span class="stat__num">1.5<em>billion+</em></span>
         <span class="stat__label">people protected by the app review tools I lead</span>
       </div>
-      <div class="stat">
+      <div class="tile stat">
         <span class="stat__kicker">Apple</span>
         <span class="stat__num">1.5<em>million+</em></span>
         <span class="stat__label">apps reviewed through those tools</span>
       </div>
-      <div class="stat">
+      <div class="tile stat">
         <span class="stat__kicker">Amazon</span>
         <span class="stat__num">500<em>million</em></span>
         <span class="stat__label">product listings corrected by my catalog reconciliation work</span>
       </div>
-      <div class="stat">
+      <div class="tile stat">
         <span class="stat__kicker">Career</span>
         <span class="stat__num">10<em>years+</em></span>
         <span class="stat__label">building systems that run in production</span>
@@ -519,6 +515,6 @@
     </div>
   </footer>
 
-  <script src="assets/site.js?v=20261217e" defer></script>
+  <script src="assets/site.js?v=20261217f" defer></script>
 </body>
 </html>
