@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=20261217d">
+  <link rel="stylesheet" href="assets/site.css?v=20261217e">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -119,7 +119,7 @@
           <li><a href="#speaking">Speaking</a></li>
           <li><a href="/projects">Projects</a></li>
           <li><a href="#education">Education</a></li>
-          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="/gallery">Gallery</a></li>
           <li><a href="/travel">Travels</a></li>
         </ul>
       </nav>
@@ -465,29 +465,22 @@
       </div>
     </section>
 
-    <!-- ───────────── Gallery ───────────── -->
+    <!-- ───────────── Gallery teaser ───────────── -->
     <section class="section wrap" id="gallery">
       <header class="section__head">
         <p class="section__num">06</p>
         <h2 class="section__title">Gallery</h2>
       </header>
-
-      <div class="gallery">
-        <button class="shot" data-src="gallery/gdg_devfest_cmb.jpg"><img src="gallery/gdg_devfest_cmb.jpg" alt="" loading="lazy"><span>Speaking at GDG DevFest, Coimbatore</span></button>
-        <button class="shot" data-src="gallery/un_xprize.jpg"><img src="gallery/un_xprize.jpg" alt="" loading="lazy"><span>XPRIZE Women Safety &amp; Water Safety launch, United Nations</span></button>
-        <button class="shot" data-src="gallery/gdg_summit.jpg"><img src="gallery/gdg_summit.jpg" alt="" loading="lazy"><span>GDG India Summit, 2015</span></button>
-        <button class="shot" data-src="gallery/google_android_certification.jpg"><img src="gallery/google_android_certification.jpg" alt="" loading="lazy"><span>Google Android Certification Summit, 2017</span></button>
-        <button class="shot" data-src="gallery/wtm.jpg"><img src="gallery/wtm.jpg" alt="" loading="lazy"><span>Women Techmakers India Summit, 2016</span></button>
-        <button class="shot" data-src="gallery/gdg15.jpg"><img src="gallery/gdg15.jpg" alt="" loading="lazy"><span>Google Developer Group, DA-IICT</span></button>
-        <button class="shot" data-src="gallery/kde.jpg"><img src="gallery/kde.jpg" alt="" loading="lazy"><span>KDE Summit, 2014</span></button>
-        <button class="shot" data-src="gallery/rural.jpg"><img src="gallery/rural.jpg" alt="" loading="lazy"><span>Rural internship, 2013</span></button>
-      </div>
-
-      <dialog class="lightbox" id="lightbox">
-        <form method="dialog"><button class="lightbox__close" aria-label="Close">×</button></form>
-        <img alt="">
-        <p></p>
-      </dialog>
+      <a class="proj-link" href="/gallery">
+        <span class="proj-link__thumbs" aria-hidden="true">
+          <img src="gallery/thumbs/gdg_devfest_cmb.jpg" alt="" loading="lazy"><img src="gallery/thumbs/un_xprize.jpg" alt="" loading="lazy"><img src="gallery/thumbs/gdg_summit.jpg" alt="" loading="lazy">
+        </span>
+        <span class="proj-link__text">
+          <span class="proj-link__title">Moments from the road</span>
+          <span class="proj-link__sub">Stages, summits and communities: GDG DevFest, the United Nations XPRIZE launch, Women Techmakers, KDE and more.</span>
+          <span class="btn">Open the gallery →</span>
+        </span>
+      </a>
     </section>
 
     <!-- ───────────── Travel teaser ───────────── -->
@@ -526,6 +519,6 @@
     </div>
   </footer>
 
-  <script src="assets/site.js?v=20261217d" defer></script>
+  <script src="assets/site.js?v=20261217e" defer></script>
 </body>
 </html>
