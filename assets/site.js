@@ -8,15 +8,24 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   // Highlight the nav link of the section in view
+  // (the address bar only follows once the visitor scrolls, so a shared link like /#gallery is kept)
+  let userScrolled = false;
+  const mark = () => { userScrolled = true; };
+  ['wheel', 'touchmove', 'keydown'].forEach(t => window.addEventListener(t, mark, { passive: true, once: true }));
   const links = new Map([...document.querySelectorAll('.nav__links a')].map(a => [a.getAttribute('href').slice(1), a]));
   const spy = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
       links.forEach(a => a.classList.remove('is-active'));
-      links.get(e.target.id)?.classList.add('is-active');
+      const a = links.get(e.target.id);
+      a?.classList.add('is-active');
+      // keep the address bar on the section in view, so it can be shared
+      const want = a && a.getAttribute('href').startsWith('#') ? '#' + e.target.id : location.pathname;
+      if (userScrolled && location.hash !== want && (want.startsWith('#') || location.hash)) history.replaceState(null, '', want);
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   links.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  const hero = document.querySelector('.hero'); if (hero) spy.observe(hero);
 
   // Gentle reveal as sections scroll in
   const targets = document.querySelectorAll('.section__head, .role, .rec, .talk, .project, .edu__item, .stat, .badge');
