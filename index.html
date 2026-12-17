@@ -15,7 +15,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fff' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;700&family=Shrikhand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">
   {
@@ -418,64 +418,73 @@
     </section>
 
     <!-- ───────────── Travel board ───────────── -->
-    <section class="section wrap" id="travels">
-      <header class="section__head">
+    <section class="section" id="travels">
+      <header class="section__head wrap">
         <p class="section__num">07</p>
         <h2 class="section__title">Travel board</h2>
-        <p class="section__aside"><span id="pin-count">20</span> cities · <span id="state-count">15</span> states &amp; DC</p>
       </header>
 
-      <div class="board">
-        <figure class="board__frame">
-          <div class="board__map">
-            <img src="assets/us-map.svg" alt="Map of the United States with pins on cities visited" width="975" height="610">
-            <ul class="board__pins">
-          <li><button class="pin pin--home" style="--x:10.01%;--y:7.59%" data-city="0"><span class="pin__label">Seattle, WA · home</span></button></li>
-          <li><button class="pin" style="--x:3.57%;--y:42.85%" data-city="1"><span class="pin__label">San Francisco, CA</span></button></li>
-          <li><button class="pin" style="--x:8.90%;--y:59.52%" data-city="2"><span class="pin__label">Los Angeles, CA</span></button></li>
-          <li><button class="pin" style="--x:10.23%;--y:65.16%" data-city="3"><span class="pin__label">San Diego, CA</span></button></li>
-          <li><button class="pin" style="--x:8.14%;--y:14.80%" data-city="4"><span class="pin__label">Portland, OR</span></button></li>
-          <li><button class="pin" style="--x:15.69%;--y:53.79%" data-city="5"><span class="pin__label">Las Vegas, NV</span></button></li>
-          <li><button class="pin" style="--x:20.23%;--y:65.54%" data-city="6"><span class="pin__label">Phoenix, AZ</span></button></li>
-          <li><button class="pin" style="--x:35.16%;--y:44.90%" data-city="7"><span class="pin__label">Denver, CO</span></button></li>
-          <li><button class="pin" style="--x:23.44%;--y:38.57%" data-city="8"><span class="pin__label">Salt Lake City, UT</span></button></li>
-          <li><button class="pin" style="--x:47.58%;--y:81.54%" data-city="9"><span class="pin__label">Austin, TX</span></button></li>
-          <li><button class="pin" style="--x:49.53%;--y:72.21%" data-city="10"><span class="pin__label">Dallas, TX</span></button></li>
-          <li><button class="pin" style="--x:52.35%;--y:83.48%" data-city="11"><span class="pin__label">Houston, TX</span></button></li>
-          <li><button class="pin" style="--x:65.46%;--y:37.07%" data-city="12"><span class="pin__label">Chicago, IL</span></button></li>
-          <li><button class="pin" style="--x:63.02%;--y:82.18%" data-city="13"><span class="pin__label">New Orleans, LA</span></button></li>
-          <li><button class="pin" style="--x:68.22%;--y:58.21%" data-city="14"><span class="pin__label">Nashville, TN</span></button></li>
-          <li><button class="pin" style="--x:73.33%;--y:66.41%" data-city="15"><span class="pin__label">Atlanta, GA</span></button></li>
-          <li><button class="pin" style="--x:84.38%;--y:93.85%" data-city="16"><span class="pin__label">Miami, FL</span></button></li>
-          <li><button class="pin" style="--x:84.86%;--y:43.82%" data-city="17"><span class="pin__label">Washington, DC</span></button></li>
-          <li><button class="pin" style="--x:89.20%;--y:35.36%" data-city="18"><span class="pin__label">New York, NY</span></button></li>
-          <li><button class="pin" style="--x:93.20%;--y:27.39%" data-city="19"><span class="pin__label">Boston, MA</span></button></li>
-            </ul>
+      <div class="cork">
+        <figure class="poster">
+          <div class="poster__sea">
+            <p class="poster__title">The United States<small>as seen from a window seat</small></p>
+            <div class="poster__map">
+              <img src="assets/us-map.svg" alt="Map of the United States, with pins and red string marking cities visited" width="975" height="610">
+              <svg class="poster__yarn" viewBox="0 0 975 610" aria-hidden="true"></svg>
+              <div class="poster__pins"></div>
+            </div>
+            <svg class="poster__compass" viewBox="-50 -50 100 100" aria-hidden="true">
+              <circle r="30" fill="#fdf6e6" stroke="#3b2a1e" stroke-width="1.5"/>
+              <circle r="24" fill="none" stroke="#3b2a1e" stroke-width=".8" stroke-dasharray="2 3"/>
+              <path d="M0-44 6-6 0 0-6-6Z" fill="#c8102e"/><path d="M0 44 6 6 0 0-6 6Z" fill="#3b2a1e"/>
+              <path d="M44 0 6 6 0 0 6-6Z" fill="#3b2a1e"/><path d="M-44 0-6 6 0 0-6-6Z" fill="#3b2a1e"/>
+              <text y="-34" text-anchor="middle" font-size="11" font-weight="700" fill="#fdf6e6" dy="-12" stroke="#3b2a1e" stroke-width=".4">N</text>
+            </svg>
           </div>
-          <figcaption class="board__caption"><span>United States</span><span>Pinned from Seattle</span></figcaption>
         </figure>
-        <ol class="board__list">
-          <li data-city="0"><span class="board__n">01</span>Seattle<span class="board__st">WA</span></li>
-          <li data-city="1"><span class="board__n">02</span>San Francisco<span class="board__st">CA</span></li>
-          <li data-city="2"><span class="board__n">03</span>Los Angeles<span class="board__st">CA</span></li>
-          <li data-city="3"><span class="board__n">04</span>San Diego<span class="board__st">CA</span></li>
-          <li data-city="4"><span class="board__n">05</span>Portland<span class="board__st">OR</span></li>
-          <li data-city="5"><span class="board__n">06</span>Las Vegas<span class="board__st">NV</span></li>
-          <li data-city="6"><span class="board__n">07</span>Phoenix<span class="board__st">AZ</span></li>
-          <li data-city="7"><span class="board__n">08</span>Denver<span class="board__st">CO</span></li>
-          <li data-city="8"><span class="board__n">09</span>Salt Lake City<span class="board__st">UT</span></li>
-          <li data-city="9"><span class="board__n">10</span>Austin<span class="board__st">TX</span></li>
-          <li data-city="10"><span class="board__n">11</span>Dallas<span class="board__st">TX</span></li>
-          <li data-city="11"><span class="board__n">12</span>Houston<span class="board__st">TX</span></li>
-          <li data-city="12"><span class="board__n">13</span>Chicago<span class="board__st">IL</span></li>
-          <li data-city="13"><span class="board__n">14</span>New Orleans<span class="board__st">LA</span></li>
-          <li data-city="14"><span class="board__n">15</span>Nashville<span class="board__st">TN</span></li>
-          <li data-city="15"><span class="board__n">16</span>Atlanta<span class="board__st">GA</span></li>
-          <li data-city="16"><span class="board__n">17</span>Miami<span class="board__st">FL</span></li>
-          <li data-city="17"><span class="board__n">18</span>Washington<span class="board__st">DC</span></li>
-          <li data-city="18"><span class="board__n">19</span>New York<span class="board__st">NY</span></li>
-          <li data-city="19"><span class="board__n">20</span>Boston<span class="board__st">MA</span></li>
-        </ol>
+
+        <div class="cork__side">
+          <article class="pass">
+            <div class="pass__main">
+              <p class="pass__label">Boarding pass · Passenger Patel</p>
+              <p class="pass__route"><b>SEA</b><span>✈</span><b>USA</b></p>
+              <dl class="pass__grid">
+                <div><dt>Cities</dt><dd id="pin-count">20</dd></div>
+                <div><dt>States</dt><dd><span id="state-count">15</span> + DC</dd></div>
+                <div><dt>Gate</dt><dd>Home</dd></div>
+              </dl>
+            </div>
+            <div class="pass__stub"><span>Seat</span><b>1A</b></div>
+          </article>
+
+          <article class="card">
+            <h3 class="card__title">Been there</h3>
+            <ol class="card__list" id="cities">
+              <li data-x="97.6" data-y="46.3">Seattle<span>WA</span></li>
+              <li data-x="79.4" data-y="90.3">Portland<span>OR</span></li>
+              <li data-x="34.8" data-y="261.4">San Francisco<span>CA</span></li>
+              <li data-x="86.8" data-y="363.1">Los Angeles<span>CA</span></li>
+              <li data-x="99.7" data-y="397.5">San Diego<span>CA</span></li>
+              <li data-x="197.2" data-y="399.8">Phoenix<span>AZ</span></li>
+              <li data-x="153" data-y="328.1">Las Vegas<span>NV</span></li>
+              <li data-x="228.5" data-y="235.3">Salt Lake City<span>UT</span></li>
+              <li data-x="342.8" data-y="273.9">Denver<span>CO</span></li>
+              <li data-x="482.9" data-y="440.5">Dallas<span>TX</span></li>
+              <li data-x="463.9" data-y="497.4">Austin<span>TX</span></li>
+              <li data-x="510.4" data-y="509.2">Houston<span>TX</span></li>
+              <li data-x="614.4" data-y="501.3">New Orleans<span>LA</span></li>
+              <li data-x="822.7" data-y="572.5">Miami<span>FL</span></li>
+              <li data-x="715" data-y="405.1">Atlanta<span>GA</span></li>
+              <li data-x="665.1" data-y="355.1">Nashville<span>TN</span></li>
+              <li data-x="638.2" data-y="226.1">Chicago<span>IL</span></li>
+              <li data-x="827.4" data-y="267.3">Washington<span>DC</span></li>
+              <li data-x="869.7" data-y="215.7">New York<span>NY</span></li>
+              <li data-x="908.7" data-y="167.1">Boston<span>MA</span></li>
+            </ol>
+          </article>
+
+          <div class="postmark" aria-hidden="true"><span>Seattle · WA</span><b>Home</b><span>since 2019</span></div>
+        </div>
       </div>
     </section>
 

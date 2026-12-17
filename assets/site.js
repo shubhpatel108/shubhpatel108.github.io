@@ -38,25 +38,39 @@
     box.addEventListener('click', e => { if (e.target === box) box.close(); });
   }
 
-  // Travel board: stagger pin drops, link pins and list, count states
-  const board = document.querySelector('.board');
-  if (board) {
-    const pins = [...board.querySelectorAll('.pin')];
-    const rows = [...board.querySelectorAll('.board__list li')];
-    pins.forEach((p, i) => p.style.setProperty('--i', i));
-    const hot = (id, on) => {
-      pins[id]?.classList.toggle('is-hot', on);
-      rows[id]?.classList.toggle('is-hot', on);
-    };
+  // Travel board: pins and red yarn come from the "Been there" card, so that list is the one place to edit
+  const list = document.getElementById('cities');
+  const pinLayer = document.querySelector('.poster__pins');
+  const yarn = document.querySelector('.poster__yarn');
+  if (list && pinLayer && yarn) {
+    const rows = [...list.children];
+    const colors = ['#c8102e', '#f4b400', '#2a7fd4', '#2e8b57', '#f6f1e4', '#e0607e'];
+    const pts = rows.map(li => ({ x: +li.dataset.x, y: +li.dataset.y, name: li.firstChild.textContent.trim(), st: li.querySelector('span').textContent }));
+    pinLayer.innerHTML = pts.map((p, i) =>
+      `<button class="pin${i ? '' : ' pin--home'}" style="--x:${(p.x / 9.75).toFixed(2)}%;--y:${(p.y / 6.1).toFixed(2)}%;--c:${i ? colors[i % colors.length] : '#1d1d1f'}" data-i="${i}"><span class="pin__label"></span></button>`
+    ).join('');
+    const pins = [...pinLayer.children];
+    pins.forEach((b, i) => { b.querySelector('span').textContent = `${pts[i].name}, ${pts[i].st}${i ? '' : ' (home)'}`; });
+
+    // string sags a little between each pair of pins, like real yarn
+    const lift = 12;
+    let d = '';
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], c = pts[i];
+      const len = Math.hypot(c.x - a.x, c.y - a.y);
+      d += `M${a.x} ${a.y - lift}Q${(a.x + c.x) / 2} ${(a.y + c.y) / 2 - lift + Math.min(40, len * .14)} ${c.x} ${c.y - lift}`;
+    }
+    yarn.innerHTML = `<path d="${d}" stroke="rgba(40,20,5,.28)" stroke-width="3" transform="translate(3 5)"/>` +
+      `<path d="${d}" stroke="#b5121b" stroke-width="2.4"/><path d="${d}" stroke="rgba(255,255,255,.35)" stroke-width=".8" stroke-dasharray="3 4"/>`;
+
+    const hot = (i, on) => { pins[i]?.classList.toggle('is-hot', on); rows[i]?.classList.toggle('is-hot', on); };
     [...pins, ...rows].forEach(el => {
-      const id = +el.dataset.city;
-      ['mouseenter', 'focus'].forEach(ev => el.addEventListener(ev, () => hot(id, true)));
-      ['mouseleave', 'blur'].forEach(ev => el.addEventListener(ev, () => hot(id, false)));
+      const i = el.dataset.i != null ? +el.dataset.i : rows.indexOf(el);
+      ['mouseenter', 'focus'].forEach(ev => el.addEventListener(ev, () => hot(i, true)));
+      ['mouseleave', 'blur'].forEach(ev => el.addEventListener(ev, () => hot(i, false)));
     });
-    const states = new Set(rows.map(r => r.querySelector('.board__st').textContent).filter(s => s !== 'DC'));
-    document.getElementById('pin-count').textContent = rows.length;
-    document.getElementById('state-count').textContent = states.size;
-    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { board.classList.add('is-in'); o.disconnect(); } }), { threshold: .15 }).observe(board);
+    document.getElementById('pin-count').textContent = pts.length;
+    document.getElementById('state-count').textContent = new Set(pts.map(p => p.st).filter(s => s !== 'DC')).size;
   }
 
   const y = document.getElementById('year');
