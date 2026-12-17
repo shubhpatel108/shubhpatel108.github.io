@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Travel board — Shubham Patel</title>
-  <meta name="description" content="Shubham Patel's travel board: an antique-style map of the United States with a landmark and a postcard for every city visited.">
-  <meta property="og:title" content="Travel board — Shubham Patel">
-  <meta property="og:description" content="Shubham Patel's travel board: an antique-style map of the United States with a landmark and a postcard for every city visited.">
+  <title>Travel atlas — Shubham Patel</title>
+  <meta name="description" content="Shubham Patel's travel atlas: an antique world map that opens onto the United States, India, Singapore and Bali, with a landmark and a postcard for every place visited.">
+  <meta property="og:title" content="Travel atlas — Shubham Patel">
+  <meta property="og:description" content="Shubham Patel's travel atlas: an antique world map that opens onto the United States, India, Singapore and Bali, with a landmark and a postcard for every place visited.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shubhpatel108.github.io/travel">
   <meta property="og:image" content="https://shubhpatel108.github.io/assets/og-card.png">
@@ -21,15 +21,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@shubhpatel108">
   <meta name="twitter:creator" content="@shubhpatel108">
-  <meta name="twitter:title" content="Travel board — Shubham Patel">
-  <meta name="twitter:description" content="Shubham Patel's travel board: an antique-style map of the United States with a landmark and a postcard for every city visited.">
+  <meta name="twitter:title" content="Travel atlas — Shubham Patel">
+  <meta name="twitter:description" content="Shubham Patel's travel atlas: an antique world map that opens onto the United States, India, Singapore and Bali, with a landmark and a postcard for every place visited.">
   <meta name="twitter:image" content="https://shubhpatel108.github.io/assets/og-card.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fff' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css?v=20261217b">
-  <link rel="stylesheet" href="assets/travel.css?v=20261217b">
+  <link rel="stylesheet" href="assets/travel.css?v=20261218">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +44,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Travel board",
+      "name": "Travel atlas",
       "item": "https://shubhpatel108.github.io/travel"
     }
   ]
@@ -75,54 +75,94 @@
   </header>
 
   <main class="wall">
-    <figure class="frame">
-      <div class="mat">
-        <div class="paper">
-          <header class="cartouche"><h1>The United States of America</h1><i>Places visited, from Seattle</i><p>Click any city to turn over its postcard.</p></header>
-          <div class="chart">
-            <img src="assets/travel-map.svg?v=20261217b" alt="Antique-style map of the United States with mountains and rivers; visited states are tinted and each visited city has a brass tack and a landmark drawing" width="975" height="610">
-            <svg class="overlay" viewBox="0 0 975 610">
-              <g id="states"></g>
-              <g class="sea">
-                <text transform="translate(14 230) rotate(-90)">Pacific Ocean</text>
-                <text transform="translate(948 420) rotate(-72)">Atlantic Ocean</text>
-                <text x="660" y="598">Gulf of Mexico</text>
-              </g>
-              <g class="ship" transform="translate(822 440)">
-                <path d="M4 30h48l-6 8H12z" fill="#7a5a3a"/>
-                <path d="M20 30V6M34 30V9"/>
-                <path d="M21 8q9 6 0 19zM35 11q8 5 0 16z" fill="#fbf6e9"/>
-                <path d="M37 13l12 15H37z" fill="#fbf6e9"/>
-                <path d="M20 6l6 1.5-6 1.5z" fill="#b5573f"/>
-                <path d="M0 42q5-3 10 0t10 0 10 0 10 0 10 0" stroke-width=".8"/>
-              </g>
-              <g class="rose" transform="translate(770 70)">
-                <circle r="34"/><circle r="30"/><circle r="20" stroke-dasharray="1 2"/>
-                <path d="M0-46 5-5 0 0ZM0 46-5 5 0 0ZM46 0 5 5 0 0ZM-46 0-5-5 0 0Z" fill="#3e2f1c"/>
-                <path d="M0-46-5-5 0 0ZM0 46 5 5 0 0ZM46 0 5-5 0 0ZM-46 0-5 5 0 0Z" fill="#f1e6cb"/>
-                <text y="-50" text-anchor="middle">N</text>
-              </g>
-              <text class="inset-label" x="892" y="589">Puerto Rico</text>
-              <g id="overlay-marks"></g>
-              <g id="state-tip" aria-hidden="true"><text></text></g>
-            </svg>
-          </div>
-        </div>
+    <header class="atlas-head">
+      <h1>Travel atlas</h1>
+      <nav class="atlas-tabs" aria-label="Atlas"><a href="#world">World</a><a href="#usa">United States</a><a href="#india">India</a><a href="#sea">Singapore &amp; Bali</a></nav>
+    </header>
+    <section class="plate plate--world" data-plate="world" aria-label="The World">
+      <header class="cartouche"><h2>The World</h2><i>Places visited, from Ahmedabad to Seattle</i><p>Choose a country to open its map.</p></header>
+      <div class="chart chart--world">
+        <img src="assets/world-map.svg?v=20261218" alt="Antique-style world map; the United States, India, Singapore and Indonesia are tinted as visited" width="975" height="500">
+        <svg class="overlay" viewBox="0 0 975 500">
+          <g class="sea"><text x="104" y="232">Pacific Ocean</text><text x="868" y="196">Pacific</text><text x="402" y="206">Atlantic Ocean</text><text x="610" y="372">Indian Ocean</text></g>
+          <g class="rose" transform="translate(78 392) scale(0.62)"><circle r="34"/><circle r="30"/><circle r="20" stroke-dasharray="1 2"/><path d="M0-46 5-5 0 0ZM0 46-5 5 0 0ZM46 0 5 5 0 0ZM-46 0-5-5 0 0Z" fill="#3e2f1c"/><path d="M0-46-5-5 0 0ZM0 46 5 5 0 0ZM46 0 5-5 0 0ZM-46 0-5 5 0 0Z" fill="#f1e6cb"/><text y="-50" text-anchor="middle">N</text></g>
+          <path id="flight" class="flight" d="M668.9 181.6Q440 18 208.8 108.6"/>
+          <g class="plane"><path d="M-7 0h12l3-1.6-3-1.4H-7l-3-3H-12l2 4.4-2 4.6h2z" transform="translate(0 1.5)"/><animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#flight"/></animateMotion></g>
+          <g class="country" data-go="usa" tabindex="0" role="link" aria-label="Open the United States">
+            <path class="country__hit" d="M210,105L242,102L272,105L279,107L287,107L297,115L294,126L309,120L315,116L322,116L330,109L333,116L322,122L323,126L316,127L307,137L305,144L297,149L288,159L289,170L286,175L282,161L268,160L267,163L255,162L247,169L246,173L242,172L239,163L231,162L228,155L216,157L202,153L196,147L194,134L197,123L202,115L205,106L208,109ZM97,190L97,190L97,190ZM96,188L96,188L96,188ZM94,187L94,187L94,187ZM91,185L91,185L91,185ZM88,184L88,184L88,184ZM139,73L139,73L139,73ZM161,79L161,79L161,79ZM215,48L192,73L197,77L203,74L203,88L202,79L197,79L193,75L181,71L177,74L163,77L145,85L127,89L150,80L143,74L143,70L150,65L160,64L163,61L153,62L150,59L160,56L164,58L163,53L176,47L189,44L195,46ZM138,64L138,64L138,64Z"/>
+            <text class="country-name" x="262" y="142">United States</text><text class="country-count" data-count="usa" x="262" y="156"></text>
+          </g>
+          <g class="country" data-go="india" tabindex="0" role="link" aria-label="Open India">
+            <path class="country__hit" d="M728,229L728,229L728,229L728,229L728,230L728,230L727,229L727,229L727,229L727,229L727,229ZM727,228L727,228L727,228L727,229L727,228L727,228ZM726,226L726,227L726,227L726,226ZM727,226L727,226L727,226ZM727,226L727,226L727,226L727,226L726,226ZM726,225L726,225L726,226L726,226L725,225ZM724,223L725,223L724,223L724,223ZM723,218L724,218L724,218L724,218L724,219L724,219L723,219L723,219L723,218L723,218ZM724,216L724,216L724,216ZM723,216L723,216L723,216ZM724,214L725,215L724,214ZM724,214L724,214L724,214ZM725,214L725,214L724,214ZM724,214L724,214L724,214L724,214L724,215L724,215L724,215L724,215L724,216L724,216L724,216L723,215L723,215L723,215L723,215L723,215L723,215L723,214L723,214ZM724,213L724,213L724,214L724,214L724,214L724,214ZM724,212L724,212L724,213L724,213L724,213L724,213L724,213L724,213L723,213L724,212L723,212L724,212L724,212ZM723,211L723,212L723,212L723,212ZM724,210L724,210L724,210L724,210L724,211L724,211L724,211L724,211L724,211L724,212L724,211L724,212L724,212L724,211L724,210L724,210ZM694,201L693,202L693,202ZM669,185L669,186L669,186L669,187L668,187L669,187L668,187L668,187L667,188L667,188L667,188L667,188L666,188L666,188L666,188L666,188L666,188L666,188L665,189L665,188L665,188L664,188L664,187L663,187L662,186L661,185L660,184L660,184L660,183L660,183L661,183L661,184L661,184L661,184L662,184L662,183L662,184L662,183L662,183L662,183L663,183L663,183L663,183L663,183L663,182L664,182L664,182L664,181L664,182L664,182L663,182L663,182L663,182L662,182L662,182L662,182L662,182L662,182L662,182L662,182L662,182L662,182L661,182L661,182L661,182L661,182L660,182L659,181L659,181L659,181L659,181L659,180L659,180L659,180L659,179L659,179L659,179L659,179L659,179L659,179L659,179L659,179L659,179L659,178L659,178L659,178L659,178L660,178L660,178L660,178L660,178L661,178L661,178L661,178L662,178L662,178L662,178L663,178L663,177L663,178L664,178L664,178L664,178L664,178L664,178L665,178L665,177L664,177L664,177L665,177L664,176L664,175L663,175L663,174L663,174L663,174L662,174L662,174L662,173L661,172L662,172L662,172L661,171L661,171L661,171L661,171L660,171L660,170L660,170L660,170L660,169L660,168L660,168L661,168L661,167L661,167L661,167L662,167L662,167L662,167L662,167L662,168L663,168L663,167L664,167L664,167L665,167L665,166L665,166L665,166L666,166L666,165L666,164L667,164L667,164L667,163L667,163L668,162L668,161L668,161L669,161L669,160L669,160L669,160L669,159L669,159L669,159L669,159L669,159L669,159L669,158L670,158L670,158L670,158L670,158L670,157L670,157L670,157L670,157L670,157L670,157L670,156L670,156L670,156L670,156L670,156L670,156L669,156L670,155L669,155L670,155L670,155L670,155L671,155L671,154L671,154L671,154L671,154L670,154L670,153L670,153L670,153L670,153L669,153L669,153L669,153L669,153L669,152L669,152L669,153L669,153L669,152L668,152L668,152L668,152L667,152L667,152L667,152L667,152L667,152L666,151L666,151L666,151L666,151L666,150L666,150L666,150L666,150L666,150L666,149L666,149L666,149L665,148L665,148L665,147L665,147L666,147L666,147L666,147L666,146L666,146L666,146L666,146L666,146L666,146L666,145L666,145L665,145L665,145L665,145L665,144L665,144L665,144L665,144L664,144L664,144L664,144L664,144L664,143L663,143L663,143L663,143L663,143L663,143L662,143L662,143L662,143L662,143L662,142L662,142L662,142L662,142L662,142L662,142L662,142L663,141L663,141L663,141L663,141L663,141L663,141L663,141L664,141L664,141L664,141L665,141L665,140L664,140L664,140L665,140L665,140L665,140L665,140L665,140L666,140L666,140L666,140L666,140L666,140L666,140L667,140L667,140L667,140L667,140L668,140L668,140L668,140L668,140L669,141L669,141L670,141L670,141L671,142L671,142L671,142L671,142L672,142L672,142L672,143L672,143L672,143L672,143L673,143L673,143L673,144L674,144L674,144L674,144L674,144L674,144L674,144L674,144L674,144L675,144L675,144L675,144L675,144L675,144L676,144L676,144L676,144L676,144L676,144L676,143L676,144L677,143L677,143L677,143L678,143L678,143L678,143L678,143L679,143L679,143L679,143L680,143L680,143L680,143L680,144L681,144L681,144L681,145L681,145L681,146L681,146L681,147L681,147L680,147L680,147L680,147L680,147L680,147L680,147L680,147L680,148L680,148L680,148L680,148L680,148L680,149L679,149L679,149L679,149L679,149L679,149L679,149L679,150L679,150L679,150L679,150L679,150L679,151L680,151L680,151L680,151L680,151L680,152L681,152L681,153L681,153L681,153L680,153L680,153L680,154L680,154L680,154L680,153L679,153L679,153L679,153L679,153L678,153L678,153L679,153L679,154L679,154L679,154L679,154L679,154L679,154L680,155L680,155L680,155L680,156L680,156L680,156L680,156L680,156L680,156L680,157L680,157L680,157L681,157L681,156L681,156L681,157L681,157L682,157L682,158L682,158L682,158L683,158L683,158L683,158L683,158L684,158L684,158L684,159L684,159L684,159L684,159L685,159L685,159L685,159L685,160L686,160L686,160L686,160L686,160L686,160L686,160L686,161L686,161L685,161L685,161L685,161L685,161L685,161L685,162L685,162L685,162L685,163L685,163L685,163L685,163L685,163L685,164L685,164L685,164L685,164L685,164L686,165L686,165L686,165L686,165L686,165L686,165L686,165L686,165L687,165L687,165L687,165L687,165L688,166L688,166L688,166L688,166L688,166L688,166L689,166L690,167L690,167L690,167L690,167L691,167L691,168L692,168L692,168L692,168L693,168L693,168L693,168L694,169L694,168L694,168L694,168L695,169L695,168L695,168L695,168L695,168L696,168L696,168L697,169L697,169L697,169L697,170L697,170L697,170L698,170L698,170L698,170L698,170L698,170L699,170L699,170L699,170L699,170L700,170L700,170L700,171L700,171L700,171L701,171L701,171L701,171L702,171L702,171L703,171L703,171L703,171L703,171L703,171L703,171L703,171L704,171L704,171L704,172L704,171L704,171L705,172L705,171L705,171L705,171L705,171L705,171L706,172L706,171L706,171L706,170L706,170L706,170L705,170L705,169L705,169L705,169L705,168L705,168L705,167L705,167L705,167L705,167L706,167L706,167L706,166L706,166L707,166L707,167L707,167L707,167L707,168L707,168L707,168L707,169L707,169L707,169L707,169L707,169L708,170L708,170L708,170L708,170L708,170L708,170L709,170L709,170L709,170L709,170L710,170L710,170L710,170L710,171L710,171L710,170L711,170L711,170L711,170L711,170L711,170L712,170L712,170L713,170L713,170L714,170L714,170L714,170L714,170L714,170L715,170L715,170L715,170L716,170L716,170L715,170L715,169L715,169L715,169L715,168L715,168L715,168L714,168L714,168L714,168L714,168L714,168L714,168L714,167L714,167L714,167L714,167L714,167L714,167L715,168L715,167L715,167L715,167L715,167L716,167L716,167L716,167L716,167L716,167L716,167L716,166L717,166L717,166L717,166L717,166L717,166L717,166L717,165L717,165L717,165L718,165L718,165L718,165L719,165L719,165L719,165L719,164L719,164L719,164L719,163L720,163L720,163L720,163L720,163L720,163L720,163L721,163L721,163L721,163L722,163L722,163L722,163L722,164L722,164L723,163L723,163L723,163L723,163L723,163L723,163L723,163L724,162L724,163L724,163L724,163L725,163L725,163L724,163L724,163L724,163L724,164L724,164L724,164L725,164L725,164L725,163L725,164L725,164L725,164L725,164L725,165L725,165L725,165L725,165L725,165L725,165L725,165L725,166L725,166L725,165L726,165L726,165L726,165L726,166L726,166L727,166L727,166L727,166L728,166L728,166L728,167L728,167L728,167L728,167L728,167L727,167L727,167L727,167L727,168L727,168L727,168L727,168L727,169L728,169L728,169L728,169L728,169L728,169L727,169L727,169L727,169L727,169L726,169L726,169L726,169L726,169L725,169L725,169L725,170L725,170L725,170L724,170L724,170L724,170L724,171L724,171L723,171L723,171L723,171L723,171L723,172L724,172L724,172L724,172L724,173L723,173L723,173L724,173L723,174L723,174L723,174L723,174L723,175L723,175L723,175L723,176L723,176L723,177L723,177L723,177L723,177L723,178L723,178L723,178L723,178L723,179L722,179L722,179L722,179L722,179L722,179L721,179L721,179L721,179L721,179L721,179L721,178L720,178L720,178L720,179L721,179L721,179L721,180L721,180L721,181L721,181L721,182L721,182L720,181L720,181L720,182L720,182L720,182L721,183L721,183L721,183L721,183L721,184L721,184L721,184L721,184L721,184L721,184L721,185L720,185L720,185L720,184L720,184L720,185L720,185L719,184L720,184L719,184L719,182L719,182L719,182L719,182L719,181L718,181L718,181L718,180L718,180L718,180L718,179L718,180L718,179L717,180L717,180L717,179L717,180L717,180L717,180L717,181L717,181L717,182L717,182L716,182L716,181L716,181L716,181L716,181L716,181L716,181L715,180L715,180L715,179L715,179L715,179L715,179L715,179L715,179L715,178L716,178L716,178L716,178L716,178L716,178L716,178L717,178L717,178L717,178L717,177L717,177L717,177L717,177L717,177L717,177L717,176L717,176L717,176L717,176L718,176L718,176L718,176L717,176L717,175L717,175L716,175L716,175L715,175L715,175L714,175L714,175L714,175L713,175L713,175L713,175L713,175L712,175L712,175L711,175L711,175L711,174L711,174L711,174L711,173L711,173L710,173L710,172L710,172L710,172L710,172L710,172L710,173L710,173L709,173L709,173L709,173L709,172L709,172L709,172L708,171L708,171L708,171L708,172L708,172L708,172L708,172L708,172L708,172L708,172L707,171L707,171L707,171L707,171L707,171L707,171L707,172L707,172L707,172L707,172L706,172L706,173L706,173L706,173L707,173L707,173L707,174L707,174L708,174L708,174L708,174L708,174L708,175L709,175L709,175L709,175L709,175L708,175L708,175L708,175L707,175L708,176L708,176L707,176L707,176L707,176L707,176L707,176L707,177L707,177L707,177L707,177L708,178L708,178L708,178L709,178L709,178L709,178L709,179L709,179L709,179L709,180L709,180L709,180L709,180L709,181L709,181L710,181L710,181L710,181L710,181L710,182L710,182L710,182L710,183L710,183L710,183L710,184L710,184L710,184L710,184L710,184L710,184L710,184L710,185L709,185L709,185L709,185L709,185L709,185L709,185L709,185L708,185L708,185L709,184L708,184L708,184L708,184L708,184L708,184L708,184L708,184L708,185L708,185L708,186L707,186L707,186L707,186L706,186L706,186L706,187L706,187L706,187L706,188L706,188L706,189L706,189L706,189L706,189L706,189L706,190L705,190L705,191L705,191L704,191L704,191L703,191L702,192L702,192L702,192L702,193L701,193L701,193L701,194L701,194L701,194L701,194L700,195L700,195L700,196L699,196L699,196L699,197L699,197L698,197L698,197L698,198L697,198L697,198L697,198L696,199L696,199L696,200L696,200L696,201L695,201L694,202L694,201L694,201L694,201L693,202L693,203L693,203L693,203L693,203L693,203L692,203L692,203L692,203L691,203L692,203L691,203L691,204L691,204L691,204L691,205L691,205L691,206L691,207L691,207L691,208L691,208L691,209L691,209L692,210L692,210L692,211L692,211L692,212L692,212L692,213L691,213L691,214L691,214L691,215L691,215L691,215L691,215L691,216L691,216L691,216L691,217L691,217L691,218L691,219L691,220L691,219L691,219L691,220L690,219L691,219L690,219L690,219L690,219L690,220L690,220L690,220L689,221L689,221L689,221L689,222L689,222L689,222L690,222L689,223L689,222L689,223L688,223L688,223L688,223L687,223L687,224L687,224L687,224L687,225L687,225L687,225L686,226L686,226L686,226L686,226L685,226L685,225L684,225L684,225L683,224L683,224L682,222L682,220L682,220L682,219L681,219L681,218L681,217L681,216L680,216L680,216L680,215L680,215L680,215L679,215L679,214L679,214L679,214L678,213L678,212L678,212L678,211L677,210L677,210L677,209L677,208L677,208L677,208L677,208L677,208L676,207L676,207L676,207L676,207L676,207L676,206L676,206L676,206L676,206L676,206L676,206L676,206L676,206L675,206L675,206L675,205L675,205L675,205L675,204L675,204L675,204L675,204L675,204L675,204L674,203L674,203L674,203L673,201L673,201L673,201L673,201L673,200L673,200L673,200L673,199L673,199L673,199L673,198L672,198L672,198L672,197L672,197L672,197L672,197L672,196L672,196L672,196L672,196L672,195L671,195L672,195L671,195L671,194L671,194L671,193L671,193L671,193L671,192L671,192L671,192L671,191L670,191L671,191L670,191L670,191L670,191L671,191L671,191L670,191L670,190L670,190L670,190L671,189L671,189L671,189L670,188L670,187L670,187L670,187L670,187L670,187L670,186L670,186L670,186L670,186L670,186L670,186L670,186L670,186ZM666,188L666,188L666,188ZM676,217L676,217L676,216L676,216L676,216ZM671,215L670,215L670,215L670,214ZM672,220L672,220L672,220L672,220ZM671,216L671,216L671,216ZM671,217L671,217L671,217ZM671,214L670,213L671,213ZM674,225L674,225L674,225ZM675,220L675,220L675,220ZM690,222L690,223L690,222L690,222Z"/>
+            <text class="country-name" x="646" y="214" text-anchor="end">India</text><text class="country-count" data-count="india" x="646" y="228" text-anchor="end"></text>
+          </g>
+          <g class="country" data-go="sea" tabindex="0" role="link" aria-label="Open Singapore and Bali">
+            <path class="country__hit" d="M849,258L848,277L839,275L841,266L830,260L822,253L831,252L832,258L842,255ZM807,276L807,278L807,276ZM831,270L831,270L831,270ZM790,238L793,247L790,248L785,262L770,259L767,251L769,244L771,248L781,246L784,237ZM819,258L819,258L819,258ZM813,261L813,261L813,261ZM815,244L815,244L815,244ZM803,247L796,249L803,266L796,259L796,266L792,258L795,248ZM794,280L794,280L794,280ZM798,275L798,275L798,275ZM790,275L790,275L790,275ZM765,269L776,271L780,276L757,270ZM755,253L759,259L758,267L750,263L740,245L732,235L737,234L746,244L748,244ZM744,231L749,232L752,236L753,246L747,242ZM790,238L784,237L781,246L771,248L769,244L773,245L780,237L783,234L786,229L793,234ZM754,246L754,246L753,246L753,246L754,246L754,246L754,246L754,246Z"/>
+            <text class="country-name" x="792" y="304">Singapore &amp; Bali</text><text class="country-count" data-count="sea" x="792" y="318"></text>
+          </g>
+          <g class="pins">
+            <circle class="tack__shadow" cx="209.8" cy="110.19999999999999" r="4"/><circle class="tack tack--home" cx="208.8" cy="108.6" r="4"/>
+            <g transform="translate(668.9 181.6)" class="home-mark"><path d="M-5 1v5h10V1M-7 2 0-4 7 2" /></g>
+            <circle class="tack" cx="753.7" cy="246" r="3"/><circle class="tack" cx="781.9" cy="274.9" r="3"/>
+            <text class="pin-label" x="202.8" y="101.6" text-anchor="end">Seattle</text>
+            <text class="pin-label" x="659.9" y="184.6" text-anchor="end">Home</text>
+          </g>
+        </svg>
       </div>
-    </figure>
-
-    <p class="tally">
-      <span><b id="n-cities">20</b> cities</span>
-      <span><b id="n-states">15</b> <i id="n-plus">states, with DC &amp; Puerto Rico</i></span>
-      <span><b id="n-parks">4</b> parks &amp; forests</span>
-    </p>
-
-    <section class="ledger-wrap" aria-labelledby="ledger-title">
-      <h2 id="ledger-title">The postcards</h2>
-      <ol class="ledger" id="ledger"></ol>
-      <h2 class="ledger-parks-title">Parks &amp; forests</h2>
-      <ol class="ledger ledger--parks" id="ledger-parks"></ol>
+      <p class="tally"></p>
     </section>
+    <section class="plate" data-plate="usa" hidden aria-label="The United States of America">
+      <a class="plate__back" href="#world">← World</a>
+      <header class="cartouche"><h2>The United States of America</h2><i>Places visited, from Seattle</i><p>Click any place to turn over its postcard.</p></header>
+      <div class="chart">
+        <img src="assets/travel-map.svg?v=20261218" alt="Antique-style map of the United States; visited states are tinted and each visited city has a brass tack and a landmark drawing" width="975" height="610" loading="lazy">
+        <svg class="overlay" viewBox="0 0 975 610">
+          <g class="regions"></g>
+          <g class="sea"><text transform="translate(14 230) rotate(-90)">Pacific Ocean</text><text transform="translate(948 420) rotate(-72)">Atlantic Ocean</text><text x="660" y="598">Gulf of Mexico</text></g>
+          <g class="ship" transform="translate(822 440)"><path d="M4 30h48l-6 8H12z" fill="#7a5a3a"/><path d="M20 30V6M34 30V9"/><path d="M21 8q9 6 0 19zM35 11q8 5 0 16z" fill="#fbf6e9"/><path d="M37 13l12 15H37z" fill="#fbf6e9"/><path d="M20 6l6 1.5-6 1.5z" fill="#b5573f"/><path d="M0 42q5-3 10 0t10 0 10 0 10 0 10 0" stroke-width=".8"/></g>
+          <g class="rose" transform="translate(770 70) scale(1)"><circle r="34"/><circle r="30"/><circle r="20" stroke-dasharray="1 2"/><path d="M0-46 5-5 0 0ZM0 46-5 5 0 0ZM46 0 5 5 0 0ZM-46 0-5-5 0 0Z" fill="#3e2f1c"/><path d="M0-46-5-5 0 0ZM0 46 5 5 0 0ZM46 0 5-5 0 0ZM-46 0-5 5 0 0Z" fill="#f1e6cb"/><text y="-50" text-anchor="middle">N</text></g>
+          <text class="inset-label" x="892" y="589">Puerto Rico</text>
+          <g class="marks"></g>
+          <g class="region-tip" aria-hidden="true"><text></text></g>
+        </svg>
+      </div>
+      <p class="tally"></p>
+    </section>
+    <section class="plate" data-plate="india" hidden aria-label="India">
+      <a class="plate__back" href="#world">← World</a>
+      <header class="cartouche"><h2>India</h2><i>Home: places visited across the country</i><p>Click any place to turn over its postcard.</p></header>
+      <div class="chart">
+        <img src="assets/india-map.svg?v=20261218" alt="Antique-style map of India with the Himalaya and major rivers; visited states are tinted and each city has a landmark drawing" width="975" height="780" loading="lazy">
+        <svg class="overlay" viewBox="0 0 975 780">
+          <g class="regions"></g>
+          <g class="sea"><text x="120" y="560">Arabian Sea</text><text x="610" y="540">Bay of Bengal</text><text x="400" y="768">Indian Ocean</text></g>
+          <g class="land-label"><text x="140" y="230">Pakistan</text><text x="660" y="120">China</text><text x="770" y="440">Myanmar</text><text x="528" y="718">Sri Lanka</text></g>
+          <g class="ship" transform="translate(70 630)"><path d="M4 30h48l-6 8H12z" fill="#7a5a3a"/><path d="M20 30V6M34 30V9"/><path d="M21 8q9 6 0 19zM35 11q8 5 0 16z" fill="#fbf6e9"/><path d="M37 13l12 15H37z" fill="#fbf6e9"/><path d="M20 6l6 1.5-6 1.5z" fill="#b5573f"/><path d="M0 42q5-3 10 0t10 0 10 0 10 0 10 0" stroke-width=".8"/></g>
+          <g class="rose" transform="translate(880 655) scale(1)"><circle r="34"/><circle r="30"/><circle r="20" stroke-dasharray="1 2"/><path d="M0-46 5-5 0 0ZM0 46-5 5 0 0ZM46 0 5 5 0 0ZM-46 0-5-5 0 0Z" fill="#3e2f1c"/><path d="M0-46-5-5 0 0ZM0 46 5 5 0 0ZM46 0 5-5 0 0ZM-46 0-5 5 0 0Z" fill="#f1e6cb"/><text y="-50" text-anchor="middle">N</text></g>
+          <g class="marks"></g>
+          <g class="region-tip" aria-hidden="true"><text></text></g>
+        </svg>
+      </div>
+      <p class="tally"></p>
+    </section>
+    <section class="plate" data-plate="sea" hidden aria-label="Singapore &amp; Bali">
+      <a class="plate__back" href="#world">← World</a>
+      <header class="cartouche"><h2>Singapore &amp; Bali</h2><i>Southeast Asia</i><p>Click any place to turn over its postcard.</p></header>
+      <div class="chart">
+        <img src="assets/sea-map.svg?v=20261218" alt="Antique-style map of Singapore, Sumatra, Java and Bali" width="975" height="610" loading="lazy">
+        <svg class="overlay" viewBox="0 0 975 610">
+          
+          <g class="sea"><text x="560" y="112">South China Sea</text><text x="590" y="436">Java Sea</text><text x="200" y="570">Indian Ocean</text><text class="sea--small" transform="translate(176 92) rotate(41)">Strait of Malacca</text></g>
+          <g class="land-label"><text x="318" y="330">Sumatra</text><text x="676" y="290">Borneo</text><text x="282" y="70">Malaysia</text></g>
+          <g class="rose" transform="translate(92 486) scale(0.85)"><circle r="34"/><circle r="30"/><circle r="20" stroke-dasharray="1 2"/><path d="M0-46 5-5 0 0ZM0 46-5 5 0 0ZM46 0 5 5 0 0ZM-46 0-5-5 0 0Z" fill="#3e2f1c"/><path d="M0-46-5-5 0 0ZM0 46 5 5 0 0ZM46 0 5-5 0 0ZM-46 0-5 5 0 0Z" fill="#f1e6cb"/><text y="-50" text-anchor="middle">N</text></g>
+          <g class="marks"></g>
+          
+        </svg>
+      </div>
+      <p class="tally"></p>
+    </section>
+
+    <section class="ledger-wrap" id="ledger-box" aria-live="polite"></section>
   </main>
 
   <dialog class="pc" id="postcard" aria-label="Postcard">
@@ -161,6 +201,6 @@
     </div>
   </footer>
 
-  <script src="assets/travel.js?v=20261217b"></script>
+  <script src="assets/travel.js?v=20261218"></script>
 </body>
 </html>
