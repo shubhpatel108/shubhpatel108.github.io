@@ -177,8 +177,6 @@
 .plate.is-zooming .cartouche, .plate.is-zooming .tally { opacity: 0; transition: opacity .25s; }
 .plate--world .chart { overflow: visible; will-change: transform; transform-origin: 0 0; }
 .plate--world { overflow: hidden; }
-.plate__back { position: absolute; left: 0; top: 18px; z-index: 2; font: italic 400 17px/1 "IM Fell English", Georgia, serif; color: var(--sepia); text-decoration: none; padding: 6px 2px; }
-.plate__back:hover { color: var(--oxblood); }
 .land-label text { font: 400 14px/1 "IM Fell English SC", Georgia, serif; letter-spacing: .18em; fill: #8a7552; text-anchor: middle; }
 
 /* world plate */
@@ -199,10 +197,10 @@
 /* temples & pilgrimages */
 .sacred-dot { fill: #c2621f; stroke: #f3eada; stroke-width: 1.2; }
 .leader--sacred { stroke: #9a4317; }
-.spot--sacred .spot__name { opacity: 1; font-size: 11px; font-style: italic; fill: #9a4317; }
+.spot--sacred .spot__name { font-size: 12px; font-style: italic; fill: #7a3a14; }
 .ledger--sacred svg { background: #f8ebdf; box-shadow: 0 0 0 1px #d9a27c; }
 .ledger--sacred small { color: #9a4317; }
-h2.ledger--sacred { margin-top: 48px; color: #9a4317; }
+h2.ledger--sacred { margin-top: 48px; }
 h2.ledger--parks { margin-top: 48px; color: #2f5d46; }
 .ledger-wrap h2 small { font-size: .55em; font-style: italic; color: var(--sepia); }
 .pc--sacred .pc__city { color: #9a4317; }
@@ -219,9 +217,35 @@ h2.ledger--parks { margin-top: 48px; color: #2f5d46; }
 .atlas-index em { font: 400 26px/1 "IM Fell English SC", Georgia, serif; color: var(--oxblood); font-style: normal; }
 .atlas-index a:hover b { color: var(--oxblood); }
 @media (max-width: 700px) {
-  .plate__back { position: static; display: inline-block; margin-top: 10px; }
   .atlas-tabs { font-size: 16px; } .atlas-tabs a + a::before { margin: 0 8px; }
   .land-label { display: none; }
 }
 .sea .sea--small { font-size: 13px; letter-spacing: .18em; }
 .pc__stamp span.is-long { font-size: 7px; letter-spacing: .02em; }
+
+/* back to the world: a small locator map, as old atlases carry in a corner */
+.plate__back {
+  position: absolute; left: 0; top: 6px; z-index: 3; display: grid; gap: 8px; justify-items: start;
+  text-decoration: none; color: var(--ink);
+}
+.locator {
+  position: relative; display: block; width: 168px; padding: 6px; background: #f6edd6;
+  box-shadow: 0 0 0 1px #b49c70, 0 0 0 4px #f6edd6, 0 0 0 5px #b49c70, 0 10px 22px -14px rgba(43, 31, 16, .6);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
+}
+.locator img { width: 100%; height: auto; display: block; }
+.locator__mark { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+.locator__mark rect { fill: rgba(122, 31, 31, .12); stroke: #7a1f1f; stroke-width: 7; }
+.plate__back-text {
+  font: italic 400 16px/1 "IM Fell English", Georgia, serif; color: var(--oxblood);
+  padding: 7px 12px 8px; border: 1px solid rgba(122, 31, 31, .45); border-radius: 999px; background: #f6edd6;
+  transition: background .2s, color .2s;
+}
+.plate__back:hover .locator { transform: translateY(-2px) rotate(-1deg); }
+.plate__back:hover .plate__back-text, .plate__back:focus-visible .plate__back-text { background: #7a1f1f; color: #f6edd6; }
+.plate__back:focus-visible { outline: none; }
+@media (max-width: 900px) {
+  .plate__back { position: static; grid-auto-flow: column; align-items: center; margin: 14px 0 4px; }
+  .locator { width: 92px; padding: 4px; }
+  .locator__mark { inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); }
+}

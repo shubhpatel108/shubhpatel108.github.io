@@ -107,7 +107,7 @@ const sym = (set, stroke) => Object.entries(set).map(([k, v]) =>
   `<symbol id="i-${k}" viewBox="0 0 40 40"><g fill="none" stroke="${stroke}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${v}</g></symbol>`).join('');
 $('#icon-defs').innerHTML = sym(ICONS, '#3e2f1c') + sym(PARK_ICONS, G) + sym(SACRED_ICONS, SAFFRON);
 
-// every place on a plate, in postcard order: cities, then temples, then parks
+// every place on a plate, in postcard order: cities, then special mentions, then parks
 for (const [id, p] of Object.entries(PLATES)) {
   p.id = id;
   p.all = [...p.cities, ...p.sacred.map(s => ({ ...s, sacred: true })), ...p.parks.map(s => ({ ...s, park: true }))];
@@ -157,16 +157,20 @@ function drawPlate(p) {
     mid = `<span><b>${st.size}</b> <i>states, with Delhi</i></span>`;
   } else mid = `<span><b>${new Set(p.all.map(c => c.co)).size}</b> countries</span>`;
   $('.tally', el).innerHTML = n(p.cities.length, p.id === 'sea' ? 'place' : 'city', p.id === 'sea' ? 'places' : 'cities') + mid +
-    n(p.sacred.length, 'temple', 'temples') + n(p.parks.length, 'park or forest', 'parks &amp; forests');
+    n(p.sacred.length, 'special mention', 'special mentions') + n(p.parks.length, 'park or forest', 'parks &amp; forests');
 }
 Object.values(PLATES).forEach(drawPlate);
+$$('.plate__back').forEach(a => {
+  const [[x0, y0], [x1, y1]] = WORLD_BOX[a.closest('[data-plate]').dataset.plate];
+  $('.locator__mark', a).innerHTML = `<rect x="${x0 - 6}" y="${y0 - 6}" width="${x1 - x0 + 12}" height="${y1 - y0 + 12}" rx="6"/>`;
+});
 
 // ---------- the world plate ----------
 {
   const tot = k => Object.values(PLATES).reduce((a, p) => a + p[k].length, 0);
   const el = $('[data-plate="world"]');
-  $('.tally', el).innerHTML = `<span><b>4</b> countries</span><span><b>${tot('cities')}</b> cities &amp; places</span><span><b>${tot('sacred')}</b> temples</span><span><b>${tot('parks')}</b> parks &amp; forests</span>`;
-  $$('.country-count', el).forEach(t => { const p = PLATES[t.dataset.count]; t.textContent = `${p.cities.length} ${p.id === 'sea' ? 'places' : 'cities'}${p.sacred.length ? ` · ${p.sacred.length} temple` : ''}${p.parks.length ? ` · ${p.parks.length} parks` : ''}`; });
+  $('.tally', el).innerHTML = `<span><b>4</b> countries</span><span><b>${tot('cities')}</b> cities &amp; places</span><span><b>${tot('sacred')}</b> special mentions</span><span><b>${tot('parks')}</b> parks &amp; forests</span>`;
+  $$('.country-count', el).forEach(t => { const p = PLATES[t.dataset.count]; t.textContent = `${p.cities.length} ${p.id === 'sea' ? 'places' : 'cities'}${p.parks.length ? ` · ${p.parks.length} parks` : ''}`; });
 }
 
 // ---------- ledger: postcards of the plate on show, or the atlas index ----------
@@ -180,7 +184,7 @@ function drawLedger(id) {
   const p = PLATES[id], idx = c => p.all.indexOf(c);
   const group = (title, list, cls = '') => list.length ? `<h2 class="${cls}">${title}</h2><ol class="ledger ${cls}">${list.map(c => row(p, c, idx(c))).join('')}</ol>` : '';
   box.innerHTML = group(`The postcards <small>· ${esc(p.short)}</small>`, p.all.filter(c => !c.park && !c.sacred)) +
-    group('Temples &amp; pilgrimages', p.all.filter(c => c.sacred), 'ledger--sacred') +
+    group('Special mentions', p.all.filter(c => c.sacred), 'ledger--sacred') +
     group('Parks &amp; forests', p.all.filter(c => c.park), 'ledger--parks');
 }
 
