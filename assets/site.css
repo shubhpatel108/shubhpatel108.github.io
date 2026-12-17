@@ -326,18 +326,35 @@ p.links { margin-left: 0; }
   body { background: #fff; color: #000; }
 }
 
-/* ── Education logos, tinted to the page accent ── */
-.edu__logo {
-  width: 88px; height: 88px; border-radius: 50%; overflow: hidden; margin-bottom: 6px;
-  display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, var(--paper));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+/* ── Education cards: big centred logo tinted to the accent, text below ── */
+.edu__item {
+  display: flex; flex-direction: column; padding: 0; gap: 0; overflow: hidden;
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s;
 }
-.edu__logo img { width: 94%; height: auto; filter: grayscale(1) contrast(1.6) brightness(1.05); mix-blend-mode: multiply; opacity: .85; }
-.edu__logo--type { text-align: center; color: var(--accent); align-content: center; gap: 2px; padding: 10px; }
-.edu__logo--type span { font: italic 400 22px/1 var(--serif); }
-.edu__logo--type small { font: 500 7.5px/1.2 var(--sans); letter-spacing: .04em; }
-@media (prefers-color-scheme: dark) {
-  .edu__logo img { filter: grayscale(1) invert(1) contrast(1.4); mix-blend-mode: screen; }
+.edu__item:first-child { border-color: var(--rule); }
+.edu__plate {
+  height: 168px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent) 7%, var(--card));
+  border-bottom: 1px solid var(--rule); transition: background .3s;
+}
+.edu__mark {
+  width: 74%; height: 104px; background: var(--accent);
+  -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+  -webkit-mask-image: var(--logo); mask-image: var(--logo);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.edu__mark--stanford { --logo: url(../logos/stanford.svg); height: 64px; }
+.edu__mark--daiict { --logo: url(../logos/daiict-mask.png); }
+.edu__mark--sgvp { --logo: url(../logos/sgvp-mask.png); height: 84px; }
+.edu__body { display: grid; gap: 10px; padding: 24px 24px 28px; text-align: center; }
+.edu__item:hover {
+  transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 45%, var(--rule));
+  box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.edu__item:hover .edu__plate { background: color-mix(in srgb, var(--accent) 13%, var(--card)); }
+.edu__item:hover .edu__mark { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .edu__item, .edu__mark { transition: none; } .edu__item:hover { transform: none; } }
 }
 
 /* ── Projects teaser and page ── */
