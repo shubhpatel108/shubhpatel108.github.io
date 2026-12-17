@@ -51,15 +51,16 @@
 .spot:hover .spot__ic, .spot:focus-visible .spot__ic, .spot.is-on .spot__ic { transform: scale(1.15); }
 .spot:hover .tack, .spot.is-on .tack { fill: #7a1f1f; }
 
-/* brass plaque */
-.plaque {
-  width: fit-content; margin: 22px auto 0; display: flex; gap: 34px; padding: 14px 30px;
-  color: #3a2a0e; background: linear-gradient(135deg, #a07c35, #f0d690 40%, #b8924a 70%, #e7c97e);
-  box-shadow: 0 8px 18px -8px #000, inset 0 0 0 1px #fff5;
+/* tally: an engraved line under the map, no box */
+.tally {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 0;
+  max-width: 900px; margin: 18px auto 0; padding: 0 20px;
+  font: italic 400 19px/1.4 "IM Fell English", Georgia, serif; color: var(--sepia);
 }
-.plaque b { display: block; font: 600 38px/1 "Cormorant Garamond", Georgia, serif; }
-.plaque small { font-size: 18px; font-weight: 500; }
-.plaque div > span { font-size: 12px; }
+.tally::before, .tally::after { content: ""; flex: 1 1 40px; max-width: 120px; height: 1px; background: currentColor; opacity: .45; margin: 0 18px; }
+.tally span + span::before { content: "\2766"; font-style: normal; font-size: 13px; color: var(--oxblood); opacity: .75; margin: 0 16px; }
+.tally b { font: 400 26px/1 "IM Fell English SC", Georgia, serif; color: var(--oxblood); margin-right: 3px; }
+.tally i { font-style: italic; }
 
 /* ledger of postcards */
 .ledger-wrap { max-width: 1240px; margin: clamp(48px, 6vw, 80px) auto 0; }
@@ -130,7 +131,7 @@
   .pc__mark { display: none; }
   .pc__stamp { position: absolute; top: -64px; right: 20px; width: 58px; }
   .pc__lm { margin-top: 0; }
-  .plaque { gap: 22px; padding: 12px 20px; }
+  .tally { font-size: 16px; } .tally::before, .tally::after { display: none; } .tally span + span::before { margin: 0 10px; }
 }
 @media (max-width: 560px) {
   .sea, .ship { display: none; }
@@ -159,3 +160,7 @@
 #state-tip { pointer-events: none; opacity: 0; transition: opacity .15s; }
 #state-tip.is-on { opacity: 1; }
 #state-tip text { font-family: "IM Fell English SC", Georgia, serif; font-size: 15px; letter-spacing: .08em; text-anchor: middle; dominant-baseline: middle; fill: #2b1f10; paint-order: stroke; stroke: #f1e6cb; stroke-width: 5px; stroke-linejoin: round; }
+@media (max-width: 560px) {
+  .tally { flex-direction: column; gap: 2px; }
+  .tally span + span::before { content: none; }
+}

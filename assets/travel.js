@@ -94,7 +94,7 @@ $('#n-parks').textContent = PARKS.length;
 const extra = ['DC', 'PR'];
 const states = new Set(ALL.map(c => c.st).filter(s => !extra.includes(s)));
 const plus = extra.filter(e => ALL.some(c => c.st === e)).map(e => e === 'PR' ? 'Puerto Rico' : 'DC');
-$('#n-plus').textContent = plus.length ? `states, plus ${plus.join(' & ')}` : 'states';
+$('#n-plus').textContent = plus.length ? `states, with ${plus.join(' & ')}` : 'states';
 $('#n-cities').textContent = CITIES.length;
 $('#n-states').textContent = states.size;
 
