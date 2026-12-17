@@ -95,7 +95,7 @@ $('#overlay-marks').innerHTML =
   }).join('');
 
 // states: name appears on hover
-fetch('assets/us-states.json').then(r => r.json()).then(states => {
+fetch('assets/us-states.json?v=20261217b').then(r => r.json()).then(states => {
   const tip = $('#state-tip'), t = tip.querySelector('text');
   $('#states').innerHTML = states.map(s => `<path d="${s.d}" data-n="${esc(s.n)}" data-x="${s.x}" data-y="${s.y}"/>`).join('');
   $('#states').addEventListener('pointerover', e => {
