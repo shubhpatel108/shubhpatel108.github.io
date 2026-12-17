@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Travel board — Shubham Patel</title>
+  <meta name="description" content="Shubham Patel's travel board: an antique-style map of the United States with a landmark and a postcard for every city visited.">
+  <meta property="og:title" content="Travel board — Shubham Patel">
+  <meta property="og:image" content="https://shubhpatel108.github.io/assets/travel-map.svg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2410c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fff' text-anchor='middle'%3ESP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/travel.css">
+</head>
+<body class="travel">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="icon-defs"></defs>
+    <defs><radialGradient id="brass" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#d4a648"/><stop offset="1" stop-color="#6e4d12"/></radialGradient></defs>
+  </svg>
+
+  <header class="nav is-scrolled">
+    <div class="wrap nav__inner">
+      <a class="nav__mark" href="index.html" aria-label="Shubham Patel, home">SP</a>
+      <nav aria-label="Site"><ul class="nav__links"><li><a href="index.html">Home</a></li><li><a href="index.html#work">Work</a></li><li><a href="index.html#recognition">Recognition</a></li><li><a href="travel.html" class="is-active">Travels</a></li></ul></nav>
+      <a class="btn btn--small" href="ShubhamPatel_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </header>
+
+  <main class="wall">
+    <div class="wall__head">
+      <h1>Places I've <i>pinned</i></h1>
+      <p>Cities across the United States, each with its landmark. Click any one to turn over its postcard.</p>
+    </div>
+
+    <figure class="frame">
+      <div class="mat">
+        <div class="paper">
+          <div class="cartouche"><b>The United States of America</b><i>Places visited, from Seattle</i></div>
+          <div class="chart">
+            <img src="assets/travel-map.svg" alt="Antique-style map of the United States with mountains and rivers; visited states are tinted and each visited city has a brass tack and a landmark drawing" width="975" height="610">
+            <svg class="overlay" viewBox="0 0 975 610">
+              <g class="sea">
+                <text transform="translate(14 230) rotate(-90)">Pacific Ocean</text>
+                <text transform="translate(948 420) rotate(-72)">Atlantic Ocean</text>
+                <text x="660" y="598">Gulf of Mexico</text>
+              </g>
+              <g class="ship" transform="translate(905 455)">
+                <path d="M4 30h48l-6 8H12z" fill="#7a5a3a"/>
+                <path d="M20 30V6M34 30V9"/>
+                <path d="M21 8q9 6 0 19zM35 11q8 5 0 16z" fill="#fbf6e9"/>
+                <path d="M37 13l12 15H37z" fill="#fbf6e9"/>
+                <path d="M20 6l6 1.5-6 1.5z" fill="#b5573f"/>
+                <path d="M0 42q5-3 10 0t10 0 10 0 10 0 10 0" stroke-width=".8"/>
+              </g>
+              <g class="rose" transform="translate(770 70)">
+                <circle r="34"/><circle r="30"/><circle r="20" stroke-dasharray="1 2"/>
+                <path d="M0-46 5-5 0 0ZM0 46-5 5 0 0ZM46 0 5 5 0 0ZM-46 0-5-5 0 0Z" fill="#3e2f1c"/>
+                <path d="M0-46-5-5 0 0ZM0 46 5 5 0 0ZM46 0 5-5 0 0ZM-46 0-5 5 0 0Z" fill="#f1e6cb"/>
+                <text y="-50" text-anchor="middle">N</text>
+              </g>
+              <g id="overlay-marks"></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="plaque">
+      <div><b id="n-cities">20</b><span>cities</span></div>
+      <div><b><span id="n-states">15</span><small> of 50</small></b><span>states, plus DC</span></div>
+    </div>
+
+    <section class="ledger-wrap" aria-labelledby="ledger-title">
+      <h2 id="ledger-title">The postcards</h2>
+      <ol class="ledger" id="ledger"></ol>
+    </section>
+  </main>
+
+  <dialog class="pc" id="postcard" aria-label="Postcard">
+    <div class="pc__card">
+      <div class="pc__art">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href=""/></svg>
+        <p>Greetings from</p>
+        <h3 class="pc__city"></h3>
+        <p class="pc__state"></p>
+      </div>
+      <div class="pc__back">
+        <div class="pc__stamp"><svg viewBox="0 0 40 40" aria-hidden="true"><use href=""/></svg><span>USA</span></div>
+        <div class="pc__mark"></div>
+        <p class="pc__lm"></p>
+        <p class="pc__fact"></p>
+        <p class="pc__note" hidden></p>
+        <p class="pc__year" hidden></p>
+      </div>
+    </div>
+    <div class="pc__bar">
+      <button id="pc-prev" aria-label="Previous city">‹</button>
+      <span class="pc__count"></span>
+      <button id="pc-next" aria-label="Next city">›</button>
+      <form method="dialog"><button class="pc__close" aria-label="Close">×</button></form>
+    </div>
+  </dialog>
+
+  <footer class="footer footer--slim">
+    <div class="wrap footer__base">
+      <ul class="socials">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="https://www.linkedin.com/in/shubhpatel108/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/shubhpatel108/" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+      <p class="muted">© 2026 Shubham Patel · Seattle</p>
+    </div>
+  </footer>
+
+  <script src="assets/travel.js"></script>
+</body>
+</html>
