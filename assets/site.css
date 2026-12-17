@@ -560,3 +560,108 @@ p.links { margin-left: 0; }
 }
 .tile--intro { isolation: isolate; }
 .tile--intro .hero__portrait { justify-self: start; width: fit-content; }
+
+/* ── About ── */
+.about { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; padding-top: 88px; }
+.about__label { font: 500 11px/1.9 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.about__body { display: grid; gap: 18px; max-width: 62ch; color: var(--ink-2); font-size: 18px; line-height: 1.65; }
+.about__lead { font: 400 clamp(28px, 3.4vw, 42px)/1.18 var(--serif); color: var(--ink); letter-spacing: -.01em; margin-bottom: 6px; }
+.about__lead em { color: var(--accent); }
+
+/* ── Work: phases and earlier roles ── */
+.role__phase { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.role__title + .role__phase { margin-top: 12px; }
+.earlier { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; color: var(--ink-2); font-size: 15px; }
+.earlier b { font-weight: 500; color: var(--ink); }
+.role--earlier .role__place { color: var(--accent); }
+
+.talks__cta { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--rule); color: var(--ink-2); }
+.talks__cta a { color: var(--accent); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.talks__cta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ── Beyond the day job ── */
+.beyond { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.beyond__card {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 24px; text-decoration: none; color: inherit;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 22px;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+}
+.beyond__img { display: block; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; margin-bottom: 10px; background: var(--paper-2); }
+.beyond__img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(.95); transition: filter .5s, transform .8s cubic-bezier(.2,.7,.2,1); }
+.beyond__card--atlas .beyond__img { background: #efe2c4; }
+.beyond__card--atlas .beyond__img img { object-fit: contain; filter: none; padding: 6px; }
+.beyond__kicker, .beyond__title, .beyond__sub, .beyond__go { padding-inline: 10px; }
+.beyond__kicker { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.beyond__title { font: 400 28px/1.1 var(--serif); }
+.beyond__sub { color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+.beyond__go { margin-top: auto; padding-top: 10px; font-size: 14px; font-weight: 500; color: var(--accent); }
+.beyond__card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--accent) 40%, var(--rule)); box-shadow: 0 22px 44px -24px color-mix(in srgb, var(--accent) 50%, transparent); }
+.beyond__card:hover .beyond__img img { filter: none; transform: scale(1.04); }
+
+/* ── Contact routes ── */
+.routes { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.routes a { display: inline-flex; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); color: inherit; text-decoration: none; font-size: 14px; transition: background .25s, color .25s, border-color .25s; }
+.routes a span { transition: transform .25s; }
+.routes a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.routes a:hover span { transform: translateX(3px); }
+
+/* bands */
+#projects, #gallery { margin-top: 0; padding-bottom: 24px; background: var(--card); box-shadow: none; clip-path: none; }
+#more { margin-top: 96px; padding-bottom: 96px; background: var(--paper-2); box-shadow: 0 0 0 100vmax var(--paper-2); clip-path: inset(0 -100vmax); }
+
+@media (max-width: 980px) { .tile--intro .hero__portrait img { width: 120px; } }
+@media (max-width: 860px) {
+  .about { grid-template-columns: 1fr; gap: 12px; padding-top: 64px; }
+  .beyond { grid-template-columns: 1fr; }
+}
+
+body:has(#more) .footer { margin-top: 0; }
+
+/* ── Gallery as a wall of polaroids ── */
+.gallery--polaroid {
+  columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 46px 34px; padding: 18px 6px 40px;
+}
+.gallery--polaroid .shot {
+  --tilt: -2deg; margin: 0; overflow: visible; border-radius: 3px;
+  background: #fdfcf8; padding: 14px 14px 0; cursor: zoom-in;
+  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 10px 24px -8px rgba(40, 28, 12, .28);
+  transform: rotate(var(--tilt)); transition: transform .45s cubic-bezier(.2,.8,.2,1.15), box-shadow .45s;
+}
+.gallery--polaroid .shot:nth-child(4n+1) { --tilt: -2.6deg; }
+.gallery--polaroid .shot:nth-child(4n+2) { --tilt: 1.8deg; margin-top: 18px; }
+.gallery--polaroid .shot:nth-child(4n+3) { --tilt: -1deg; }
+.gallery--polaroid .shot:nth-child(4n+4) { --tilt: 2.8deg; margin-top: 10px; }
+.gallery--polaroid .shot::before {
+  content: ""; position: absolute; top: -13px; left: 50%; width: 96px; height: 26px; z-index: 2;
+  transform: translateX(-50%) rotate(calc(var(--tilt) * -1.6));
+  background: color-mix(in srgb, #f3e3b5 78%, transparent);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08);
+  clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 4% 96%, 0 50%);
+}
+.gallery--polaroid .shot:nth-child(3n)::before { background: color-mix(in srgb, #e9c9b8 75%, transparent); left: 30%; }
+.gallery--polaroid .shot img {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 1px;
+  filter: saturate(.85) contrast(1.02) sepia(.08); transition: filter .45s;
+}
+.gallery--polaroid .shot span {
+  position: static; display: block; opacity: 1; transform: none; background: none;
+  padding: 14px 4px 18px; min-height: 74px; text-align: center;
+  font: 600 22px/1.15 "Caveat", "Segoe Print", cursive; color: #2b2925;
+}
+.gallery--polaroid .shot:hover, .gallery--polaroid .shot:focus-visible {
+  transform: rotate(0deg) translateY(-8px) scale(1.04); z-index: 3;
+  box-shadow: 0 2px 2px rgba(0,0,0,.06), 0 30px 50px -18px rgba(40, 28, 12, .42);
+}
+.gallery--polaroid .shot:hover img { transform: none; filter: none; }
+@media (prefers-color-scheme: dark) {
+  .gallery--polaroid .shot { background: #f1ede4; box-shadow: 0 14px 30px -10px rgba(0,0,0,.7); }
+}
+@media (max-width: 600px) {
+  .gallery--polaroid { grid-template-columns: 1fr 1fr; gap: 28px 16px; padding-inline: 2px; }
+  .gallery--polaroid .shot { padding: 8px 8px 0; }
+  .gallery--polaroid .shot::before { width: 60px; height: 18px; top: -9px; }
+  .gallery--polaroid .shot span { font-size: 16px; padding: 8px 2px 10px; min-height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .gallery--polaroid .shot { transition: none; } }
+.lightbox p { font: 600 26px/1.2 "Caveat", var(--serif); color: #f1ede4; }
