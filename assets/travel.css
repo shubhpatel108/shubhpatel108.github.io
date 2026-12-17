@@ -39,12 +39,16 @@
 .leader { stroke: #6b5434; stroke-width: .8; stroke-dasharray: 2 2; }
 
 .spot { cursor: pointer; outline: none; }
-.spot__halo { fill: #f6ecd2; stroke: #6b5434; stroke-width: .8; transition: fill .2s; }
+.spot__glow { fill: url(#glow); }
+.spot use { transition: transform .2s ease; transform-box: fill-box; transform-origin: center; }
+.park-dot { fill: #2f5d46; stroke: #f3eada; stroke-width: 1; }
+.leader--park { stroke: #2f5d46; }
 .tack { fill: url(#brass); stroke: #5a3e0c; stroke-width: .6; }
 .tack__shadow { fill: #000; opacity: .28; }
 .spot__name { font-size: 13px; text-anchor: middle; paint-order: stroke; stroke: #f1e6cb; stroke-width: 4px; opacity: 0; transition: opacity .2s; }
 .spot:hover .spot__name, .spot:focus-visible .spot__name, .spot.is-on .spot__name { opacity: 1; }
-.spot:hover .spot__halo, .spot:focus-visible .spot__halo, .spot.is-on .spot__halo { fill: #fff8e4; stroke: #7a1f1f; stroke-width: 1.4; }
+.spot--park .spot__name { opacity: 1; font-size: 11px; font-style: italic; fill: #2f5d46; }
+.spot:hover use, .spot:focus-visible use, .spot.is-on use { transform: scale(1.15); }
 .spot:hover .tack, .spot.is-on .tack { fill: #7a1f1f; }
 
 /* brass plaque */
@@ -132,9 +136,18 @@
   .sea, .ship { display: none; }
   .leader { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .spot__name, .spot__halo { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .spot__name, .spot use { transition: none; } }
 .pc__back::after {
   content: ""; position: absolute; left: 28px; right: 24px; bottom: 26px; height: 84px;
   background: repeating-linear-gradient(transparent 0 27px, #b39d74 27px 28px);
 }
 @media (max-width: 700px) { .pc__back::after { display: none; } }
+
+/* parks */
+.ledger-parks-title { margin-top: 48px; color: #2f5d46; }
+.ledger--parks svg { background: #eef3ea; box-shadow: 0 0 0 1px #9fb8a2; }
+.ledger--parks small { color: #2f5d46; }
+.pc--park .pc__city { color: #2f5d46; }
+.pc--park .pc__art { background: radial-gradient(circle at 50% 40%, #f4f6ec, #cfdcc5); }
+.pc--park .pc__stamp, .pc--park .pc__year { color: #2f5d46; }
+.pc--park .pc__mark { border-color: rgba(47, 93, 70, .55); color: rgba(47, 93, 70, .75); }

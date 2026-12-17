@@ -16,7 +16,7 @@
 </head>
 <body class="travel">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="icon-defs"></defs>
-    <defs><radialGradient id="brass" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#d4a648"/><stop offset="1" stop-color="#6e4d12"/></radialGradient></defs>
+    <defs><radialGradient id="glow"><stop offset=".55" stop-color="#f3eada" stop-opacity=".92"/><stop offset="1" stop-color="#f3eada" stop-opacity="0"/></radialGradient><radialGradient id="brass" cx=".35" cy=".3"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#d4a648"/><stop offset="1" stop-color="#6e4d12"/></radialGradient></defs>
   </svg>
 
   <header class="nav is-scrolled">
@@ -40,7 +40,7 @@
                 <text transform="translate(948 420) rotate(-72)">Atlantic Ocean</text>
                 <text x="660" y="598">Gulf of Mexico</text>
               </g>
-              <g class="ship" transform="translate(845 445)">
+              <g class="ship" transform="translate(822 440)">
                 <path d="M4 30h48l-6 8H12z" fill="#7a5a3a"/>
                 <path d="M20 30V6M34 30V9"/>
                 <path d="M21 8q9 6 0 19zM35 11q8 5 0 16z" fill="#fbf6e9"/>
@@ -65,11 +65,14 @@
     <div class="plaque">
       <div><b id="n-cities">20</b><span>cities</span></div>
       <div><b><span id="n-states">15</span><small> of 50</small></b><span id="n-plus">states, plus DC</span></div>
+      <div><b id="n-parks">4</b><span>parks &amp; forests</span></div>
     </div>
 
     <section class="ledger-wrap" aria-labelledby="ledger-title">
       <h2 id="ledger-title">The postcards</h2>
       <ol class="ledger" id="ledger"></ol>
+      <h2 class="ledger-parks-title">Parks &amp; forests</h2>
+      <ol class="ledger ledger--parks" id="ledger-parks"></ol>
     </section>
   </main>
 

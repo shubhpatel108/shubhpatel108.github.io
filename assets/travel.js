@@ -29,7 +29,21 @@ const ICONS = {
   sanjuan: `<path d="M10 22q0-10 10-10t10 10z" fill="${PEACH}"/><path d="M20 8v4"/><circle cx="20" cy="7" r="1.2" fill="#3e2f1c"/><path d="M11 22h18v12H11z" fill="${W}"/><path d="M17 26h6v8h-6z" fill="${SLATE}" stroke-width=".9"/><path d="M2 34h36v4H2z" fill="#a99a80"/><path d="M2 38q4-2 8 0t8 0 8 0 8 0 4 0" stroke="${SLATE}" stroke-width=".9"/>`,
   boston: `<path d="M14 9 5 6M14 11l-9 3M26 9l9-3M26 11l9 3" stroke-width=".8" stroke="${OCHRE}"/><path d="M8 37q3-4 6-2 3-3 6-1 4-2 8 0 3-1 5 3z" fill="#a99a80"/><path d="M16 36l1.5-24h5L24 36z" fill="${W}"/><path d="M17 12h6V8h-6z" fill="${OCHRE}"/><path d="M16.5 8 20 5l3.5 3z" fill="#3e2f1c"/><path d="M19 36v-4h2v4"/>`
 };
-const CITIES = [{"n": "Seattle", "st": "WA", "x": 97.6, "y": 46.3, "k": "seattle", "ix": 150, "iy": 40, "lm": "Space Needle", "f": "Built for the 1962 World’s Fair, it stands 605 feet over the city."}, {"n": "Portland", "st": "OR", "x": 79.4, "y": 90.3, "k": "portland", "ix": 35, "iy": 100, "lm": "Mount Hood", "f": "Oregon’s highest peak at 11,249 feet, visible from downtown on a clear day."}, {"n": "San Francisco", "st": "CA", "x": 34.8, "y": 261.4, "k": "sf", "ix": 25, "iy": 300, "lm": "Golden Gate Bridge", "f": "Opened in 1937 and painted International Orange to stand out in the fog."}, {"n": "Los Angeles", "st": "CA", "x": 86.8, "y": 363.1, "k": "la", "ix": 52, "iy": 405, "lm": "Palm-lined streets", "f": "Many of the city’s famous palms were planted ahead of the 1932 Olympics."}, {"n": "San Diego", "st": "CA", "x": 99.7, "y": 397.5, "k": "sd", "ix": 110, "iy": 448, "lm": "San Diego Bay", "f": "Host of the America’s Cup in 1988, 1992 and 1995."}, {"n": "Las Vegas", "st": "NV", "x": 153, "y": 328.1, "k": "lv", "ix": 165, "iy": 282, "lm": "The Las Vegas sign", "f": "“Welcome to Fabulous Las Vegas” was designed by Betty Willis in 1959."}, {"n": "Denver", "st": "CO", "x": 342.8, "y": 273.9, "k": "denver", "ix": 398, "iy": 248, "lm": "The Rockies", "f": "The Mile High City: one step of the State Capitol sits at exactly 5,280 feet."}, {"n": "Austin", "st": "TX", "x": 463.9, "y": 497.4, "k": "austin", "ix": 415, "iy": 522, "lm": "Texas Longhorn", "f": "Mascot of the University of Texas at Austin, where the longhorn is called Bevo."}, {"n": "Houston", "st": "TX", "x": 510.4, "y": 509.2, "k": "houston", "ix": 530, "iy": 562, "lm": "Space City", "f": "“Houston” was the first word spoken from the Moon, in July 1969."}, {"n": "Dallas", "st": "TX", "x": 482.9, "y": 440.5, "k": "dallas", "ix": 540, "iy": 425, "lm": "Reunion Tower", "f": "The lit-up ball on the skyline, 561 feet tall, opened in 1978."}, {"n": "Minneapolis", "st": "MN", "x": 541.9, "y": 161.0, "k": "minneapolis", "ix": 503, "iy": 122, "lm": "Spoonbridge and Cherry", "f": "The giant spoon by Claes Oldenburg and Coosje van Bruggen, in the Sculpture Garden since 1988."}, {"n": "Chicago", "st": "IL", "x": 638.2, "y": 226.1, "k": "chicago", "ix": 592, "iy": 195, "lm": "Willis Tower", "f": "1,450 feet tall, and the world’s tallest building from 1973 to 1998."}, {"n": "Nashville", "st": "TN", "x": 665.1, "y": 355.1, "k": "nashville", "ix": 618, "iy": 330, "lm": "Music City", "f": "Home of the Grand Ole Opry, on air since 1925."}, {"n": "Washington", "st": "DC", "x": 827.4, "y": 267.3, "k": "dc", "ix": 885, "iy": 312, "lm": "Washington Monument", "f": "The 555-foot obelisk on the National Mall, finished in 1884."}, {"n": "Philadelphia", "st": "PA", "x": 854.2, "y": 237.1, "k": "philly", "ix": 930, "iy": 262, "lm": "Liberty Bell", "f": "Silent since the 1840s, it hangs across the street from Independence Hall."}, {"n": "New York", "st": "NY", "x": 869.7, "y": 215.7, "k": "ny", "ix": 925, "iy": 212, "lm": "Statue of Liberty", "f": "A gift from France, dedicated in New York Harbor in 1886."}, {"n": "Boston", "st": "MA", "x": 908.7, "y": 167.1, "k": "boston", "ix": 950, "iy": 140, "lm": "Boston Light", "f": "First lit in 1716, the oldest lighthouse station in America."}, {"n": "Anchorage", "st": "AK", "x": 112.3, "y": 544.3, "k": "anchorage", "ix": 168, "iy": 525, "lm": "Northern lights", "f": "Alaska’s largest city; on clear days Denali, North America’s tallest peak, is visible from town.", "inset": true}, {"n": "San Juan", "st": "PR", "x": 912.4, "y": 534.7, "k": "sanjuan", "ix": 925, "iy": 480, "lm": "El Morro", "f": "The Spanish fortress has guarded the entrance to San Juan Bay since the 1500s.", "inset": true}];
+const CITIES = [{"n": "Seattle", "st": "WA", "x": 97.6, "y": 46.3, "k": "seattle", "ix": 172, "iy": 52, "lm": "Space Needle", "f": "Built for the 1962 World’s Fair, it stands 605 feet over the city."}, {"n": "Portland", "st": "OR", "x": 79.4, "y": 90.3, "k": "portland", "ix": 35, "iy": 100, "lm": "Mount Hood", "f": "Oregon’s highest peak at 11,249 feet, visible from downtown on a clear day."}, {"n": "San Francisco", "st": "CA", "x": 34.8, "y": 261.4, "k": "sf", "ix": 25, "iy": 300, "lm": "Golden Gate Bridge", "f": "Opened in 1937 and painted International Orange to stand out in the fog."}, {"n": "Los Angeles", "st": "CA", "x": 86.8, "y": 363.1, "k": "la", "ix": 52, "iy": 405, "lm": "Palm-lined streets", "f": "Many of the city’s famous palms were planted ahead of the 1932 Olympics."}, {"n": "San Diego", "st": "CA", "x": 99.7, "y": 397.5, "k": "sd", "ix": 110, "iy": 448, "lm": "San Diego Bay", "f": "Host of the America’s Cup in 1988, 1992 and 1995."}, {"n": "Las Vegas", "st": "NV", "x": 153, "y": 328.1, "k": "lv", "ix": 165, "iy": 282, "lm": "The Las Vegas sign", "f": "“Welcome to Fabulous Las Vegas” was designed by Betty Willis in 1959."}, {"n": "Denver", "st": "CO", "x": 342.8, "y": 273.9, "k": "denver", "ix": 398, "iy": 248, "lm": "The Rockies", "f": "The Mile High City: one step of the State Capitol sits at exactly 5,280 feet."}, {"n": "Austin", "st": "TX", "x": 463.9, "y": 497.4, "k": "austin", "ix": 415, "iy": 522, "lm": "Texas Longhorn", "f": "Mascot of the University of Texas at Austin, where the longhorn is called Bevo."}, {"n": "Houston", "st": "TX", "x": 510.4, "y": 509.2, "k": "houston", "ix": 530, "iy": 562, "lm": "Space City", "f": "“Houston” was the first word spoken from the Moon, in July 1969."}, {"n": "Dallas", "st": "TX", "x": 482.9, "y": 440.5, "k": "dallas", "ix": 540, "iy": 425, "lm": "Reunion Tower", "f": "The lit-up ball on the skyline, 561 feet tall, opened in 1978."}, {"n": "Minneapolis", "st": "MN", "x": 541.9, "y": 161.0, "k": "minneapolis", "ix": 503, "iy": 122, "lm": "Spoonbridge and Cherry", "f": "The giant spoon by Claes Oldenburg and Coosje van Bruggen, in the Sculpture Garden since 1988."}, {"n": "Chicago", "st": "IL", "x": 638.2, "y": 226.1, "k": "chicago", "ix": 592, "iy": 195, "lm": "Willis Tower", "f": "1,450 feet tall, and the world’s tallest building from 1973 to 1998."}, {"n": "Nashville", "st": "TN", "x": 665.1, "y": 355.1, "k": "nashville", "ix": 618, "iy": 330, "lm": "Music City", "f": "Home of the Grand Ole Opry, on air since 1925."}, {"n": "Washington", "st": "DC", "x": 827.4, "y": 267.3, "k": "dc", "ix": 885, "iy": 312, "lm": "Washington Monument", "f": "The 555-foot obelisk on the National Mall, finished in 1884."}, {"n": "Philadelphia", "st": "PA", "x": 854.2, "y": 237.1, "k": "philly", "ix": 930, "iy": 262, "lm": "Liberty Bell", "f": "Silent since the 1840s, it hangs across the street from Independence Hall."}, {"n": "New York", "st": "NY", "x": 869.7, "y": 215.7, "k": "ny", "ix": 925, "iy": 212, "lm": "Statue of Liberty", "f": "A gift from France, dedicated in New York Harbor in 1886."}, {"n": "Boston", "st": "MA", "x": 908.7, "y": 167.1, "k": "boston", "ix": 950, "iy": 140, "lm": "Boston Light", "f": "First lit in 1716, the oldest lighthouse station in America."}, {"n": "Anchorage", "st": "AK", "x": 112.3, "y": 544.3, "k": "anchorage", "ix": 168, "iy": 525, "lm": "Northern lights", "f": "Alaska’s largest city; on clear days Denali, North America’s tallest peak, is visible from town.", "inset": true}, {"n": "San Juan", "st": "PR", "x": 912.4, "y": 534.7, "k": "sanjuan", "ix": 925, "iy": 480, "lm": "El Morro", "f": "The Spanish fortress has guarded the entrance to San Juan Bay since the 1500s.", "inset": true}];
+
+const G = '#2f5d46', FOREST = '#5f8f6a', ICE = '#e8f0ee', WATER = '#7fa9b8';
+const PARK_ICONS = {
+  cascades: `<path d="M1 34 9 18l4 5 7-15 6 10 3-4 10 20z" fill="${ICE}"/><path d="M14 22l6-14 6 10M9 18l4 5" stroke-width="1"/><path d="M6 36l3-7 3 7zM30 36l3-8 3 8zM24 37l2.5-6 2.5 6z" fill="${FOREST}"/><path d="M1 37h38"/>`,
+  rainier: `<path d="M1 34q8-4 13-14 3-6 6-6t6 6q5 10 13 14z" fill="${ICE}"/><path d="M11 25q3-2 4 1 2-3 5-1 2-3 4 0 3-2 5 1" stroke-width="1"/><path d="M4 37l3-8 3 8zM32 37l3-9 3 9z" fill="${FOREST}"/><path d="M1 37h38"/>`,
+  yellowstone: `<path d="M20 30q-3-8-1-14t-3-10q6 3 5 10t2 14" fill="${ICE}"/><path d="M14 14q-4-2-5 1M26 11q4-3 6 0M12 20q-3 0-3 3M28 18q3-1 4 2" stroke-width=".9"/><path d="M8 33q12-6 24 0z" fill="${WATER}"/><path d="M3 37h34M5 36l2-6 2 6zM31 36l2-6 2 6z" fill="${FOREST}"/>`,
+  yunque: `<path d="M24 6v24" stroke="${WATER}" stroke-width="3"/><path d="M22 8v20M26 10v18" stroke="${WATER}" stroke-width=".8"/><path d="M12 36q0-10-1-18" /><path d="M11 18q-7-2-10 2M11 18q-6 3-7 9M11 18q6-5 11-3M11 18q7 1 9 6M11 18q0-6 3-9" stroke-width="1"/><path d="M18 34q6-4 14 0q-6 3-14 0z" fill="${WATER}"/><path d="M28 36l3-7 3 7zM2 37h36" fill="${FOREST}"/>`
+};
+const PARKS = [
+  {n: 'North Cascades', st: 'WA', x: 120.9, y: 27.3, ix: 128, iy: 22, k: 'cascades', lm: 'North Cascades National Park', f: 'More than 300 glaciers, the most of any park in the lower 48.'},
+  {n: 'Mount Rainier', st: 'WA', x: 101.5, y: 65.1, ix: 120, iy: 80, k: 'rainier', lm: 'Mount Rainier National Park', f: 'At 14,410 feet, the most glaciated peak in the contiguous United States.'},
+  {n: 'Yellowstone', st: 'WY', x: 263.2, y: 156, ix: 263, iy: 156, k: 'yellowstone', lm: 'Yellowstone National Park', f: 'The world\u2019s first national park, set aside in 1872. Old Faithful erupts roughly every 90 minutes.'},
+  {n: 'El Yunque', st: 'PR', x: 924.6, y: 541.5, ix: 958, iy: 494, k: 'yunque', lm: 'El Yunque National Forest', f: 'The only tropical rainforest in the U.S. National Forest System.'}
+];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,26 +51,37 @@ const STATES = { WA: 'Washington', OR: 'Oregon', CA: 'California', NV: 'Nevada',
 
 // icon symbols, shared by the map, the ledger and the postcards
 $('#icon-defs').innerHTML = Object.entries(ICONS).map(([k, v]) =>
-  `<symbol id="i-${k}" viewBox="0 0 40 40"><g fill="none" stroke="#3e2f1c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${v}</g></symbol>`).join('');
+  `<symbol id="i-${k}" viewBox="0 0 40 40"><g fill="none" stroke="#3e2f1c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${v}</g></symbol>`).join('') +
+  Object.entries(PARK_ICONS).map(([k, v]) =>
+  `<symbol id="i-${k}" viewBox="0 0 40 40"><g fill="none" stroke="${G}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${v}</g></symbol>`).join('');
+const ALL = [...CITIES, ...PARKS.map(p => ({ ...p, park: true }))];
 
-// the map overlay: route, leader lines, icons, tacks
-const S = 34;
+// the map overlay: route, leader lines, icons straight on the paper, tacks
+const S = 34, PS = 30;
 const route = 'M' + CITIES.filter(c => !c.inset).map(c => `${c.x} ${c.y}`).join('L');
 $('#overlay-marks').innerHTML =
   `<path class="route" d="${route}"/>` +
-  CITIES.map((c, i) => `<path class="leader" d="M${c.x} ${c.y}L${c.ix} ${c.iy}"/>`).join('') +
-  CITIES.map((c, i) => `<g class="spot" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.n)}, ${esc(c.lm)}">
-    <circle class="spot__halo" cx="${c.ix}" cy="${c.iy}" r="${S / 2 + 3}"/>
-    <use href="#i-${c.k}" x="${c.ix - S / 2}" y="${c.iy - S / 2}" width="${S}" height="${S}"/>
-    <circle class="tack__shadow" cx="${c.x + 1.5}" cy="${c.y + 2.5}" r="${i ? 5 : 7}"/>
-    <circle class="tack" cx="${c.x}" cy="${c.y}" r="${i ? 5 : 7}"/>
-    <text class="spot__name" x="${c.ix}" y="${c.iy + S / 2 + 12}">${esc(c.n)}</text></g>`).join('');
+  ALL.map(c => Math.hypot(c.ix - c.x, c.iy - c.y) > 12 ? `<path class="leader${c.park ? ' leader--park' : ''}" d="M${c.x} ${c.y}L${c.ix} ${c.iy}"/>` : '').join('') +
+  ALL.map((c, i) => {
+    const s = c.park ? PS : S;
+    const mark = c.park
+      ? `<circle class="park-dot" cx="${c.x}" cy="${c.y}" r="2.6"/>`
+      : `<circle class="tack__shadow" cx="${c.x + 1.5}" cy="${c.y + 2.5}" r="${i ? 5 : 7}"/><circle class="tack" cx="${c.x}" cy="${c.y}" r="${i ? 5 : 7}"/>`;
+    return `<g class="spot${c.park ? ' spot--park' : ''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.n)}, ${esc(c.lm)}">
+    <circle class="spot__glow" cx="${c.ix}" cy="${c.iy}" r="${s * .72}"/>
+    <use href="#i-${c.k}" x="${c.ix - s / 2}" y="${c.iy - s / 2}" width="${s}" height="${s}"/>
+    ${mark}
+    <text class="spot__name" x="${c.ix}" y="${c.iy + s / 2 + (c.park ? 9 : 12)}">${esc(c.park ? c.n : c.n)}</text></g>`;
+  }).join('');
 
 // ledger
-$('#ledger').innerHTML = CITIES.map((c, i) => `<li><button data-i="${i}"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-${c.k}"/></svg><span><b>${esc(c.n)}</b><small>${esc(c.lm)}</small></span><em>${esc(c.st)}</em></button></li>`).join('');
+const row = (c, i) => `<li><button data-i="${i}"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#i-${c.k}"/></svg><span><b>${esc(c.n)}</b><small>${esc(c.lm)}</small></span><em>${esc(c.st)}</em></button></li>`;
+$('#ledger').innerHTML = CITIES.map(row).join('');
+$('#ledger-parks').innerHTML = PARKS.map((p, j) => row(p, CITIES.length + j)).join('');
+$('#n-parks').textContent = PARKS.length;
 const extra = ['DC', 'PR'];
-const states = new Set(CITIES.map(c => c.st).filter(s => !extra.includes(s)));
-const plus = extra.filter(e => CITIES.some(c => c.st === e)).map(e => e === 'PR' ? 'Puerto Rico' : 'DC');
+const states = new Set(ALL.map(c => c.st).filter(s => !extra.includes(s)));
+const plus = extra.filter(e => ALL.some(c => c.st === e)).map(e => e === 'PR' ? 'Puerto Rico' : 'DC');
 $('#n-plus').textContent = plus.length ? `states, plus ${plus.join(' & ')}` : 'states';
 $('#n-cities').textContent = CITIES.length;
 $('#n-states').textContent = states.size;
@@ -65,8 +90,9 @@ $('#n-states').textContent = states.size;
 const dlg = $('#postcard');
 let cur = 0;
 const show = i => {
-  cur = (i + CITIES.length) % CITIES.length;
-  const c = CITIES[cur];
+  cur = (i + ALL.length) % ALL.length;
+  const c = ALL[cur];
+  dlg.classList.toggle('pc--park', !!c.park);
   dlg.querySelector('.pc__art use').setAttribute('href', `#i-${c.k}`);
   dlg.querySelector('.pc__stamp use').setAttribute('href', `#i-${c.k}`);
   dlg.querySelector('.pc__city').textContent = c.n;
@@ -80,7 +106,7 @@ const show = i => {
   const yr = dlg.querySelector('.pc__year');
   yr.textContent = c.year ? `Visited ${c.year}` : '';
   yr.hidden = !c.year;
-  dlg.querySelector('.pc__count').textContent = `${cur + 1} of ${CITIES.length}`;
+  dlg.querySelector('.pc__count').textContent = `${cur + 1} of ${ALL.length}`;
   document.querySelectorAll('.spot').forEach(s => s.classList.toggle('is-on', +s.dataset.i === cur));
   if (!dlg.open) dlg.showModal();
 };
