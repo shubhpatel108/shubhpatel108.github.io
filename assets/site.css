@@ -325,3 +325,37 @@ p.links { margin-left: 0; }
   .nav, .gallery, #gallery, .hero__actions, .footer__cta { display: none; }
   body { background: #fff; color: #000; }
 }
+
+/* ── Education logos, tinted to the page accent ── */
+.edu__logo {
+  width: 88px; height: 88px; border-radius: 50%; overflow: hidden; margin-bottom: 6px;
+  display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.edu__logo img { width: 94%; height: auto; filter: grayscale(1) contrast(1.6) brightness(1.05); mix-blend-mode: multiply; opacity: .85; }
+.edu__logo--type { text-align: center; color: var(--accent); align-content: center; gap: 2px; padding: 10px; }
+.edu__logo--type span { font: italic 400 22px/1 var(--serif); }
+.edu__logo--type small { font: 500 7.5px/1.2 var(--sans); letter-spacing: .04em; }
+@media (prefers-color-scheme: dark) {
+  .edu__logo img { filter: grayscale(1) invert(1) contrast(1.4); mix-blend-mode: screen; }
+}
+
+/* ── Projects teaser and page ── */
+.proj-link {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center;
+  text-decoration: none; color: inherit;
+}
+.proj-link__thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.proj-link__thumbs img { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; border-radius: var(--radius); filter: grayscale(1) contrast(.92) brightness(1.04); transition: filter .4s, transform .3s; }
+.proj-link__thumbs img:nth-child(2) { transform: translateY(18px); }
+.proj-link:hover .proj-link__thumbs img { filter: none; }
+.proj-link__text { display: grid; gap: 12px; justify-items: start; }
+.proj-link__title { font: 400 clamp(28px, 3.6vw, 40px)/1.08 var(--serif); }
+.proj-link__sub { color: var(--ink-2); }
+.proj-link:hover { color: inherit; }
+@media (max-width: 760px) { .proj-link { grid-template-columns: 1fr; } }
+.page-main .section { padding-top: 56px; }
+.page-main h1.section__title { font: 400 clamp(48px, 7vw, 80px)/1 var(--serif); letter-spacing: -.02em; }
+.footer--plain { margin-top: 96px; padding: 0 0 40px; background: transparent; color: var(--ink); }
+.footer--plain .footer__base { margin-top: 0; border-top-color: var(--rule); }
+.footer--plain .socials a { color: var(--ink-2); opacity: 1; }
