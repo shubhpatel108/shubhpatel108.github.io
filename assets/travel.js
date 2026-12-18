@@ -36,6 +36,8 @@ const ICONS = {
   hyderabad: `<path d="M9 36V15h22v21" fill="${W}"/><path d="M15 36V25q5-8 10 0v11"/><path d="M9 15h22v-3.5H9z" fill="${PEACH}"/><path d="M6 36V8M34 36V8" stroke-width="2.2"/><path d="M4.8 8q1.2-4.5 2.4 0M32.8 8q1.2-4.5 2.4 0"/><path d="M4.5 18h3M32.5 18h3M4.5 27h3M32.5 27h3"/><path d="M2 36h36"/>`,
   bengaluru: `<path d="M4 36V23h32v13" fill="${W}"/><path d="M14 23v-4h12v4" fill="${W}"/><path d="M15 19q0-8 5-9 5 1 5 9z" fill="${SAGE}"/><path d="M20 10V6"/><path d="M8 36V27M12 36V27M16 36V27M24 36V27M28 36V27M32 36V27" stroke-width=".9"/><path d="M5 23q2-4 4 0M31 23q2-4 4 0"/><path d="M2 36h36"/>`,
   chennai: `<path d="M8 36 12 11h16l4 25z" fill="${PEACH}"/><path d="M12 11q8-6 16 0"/><path d="M10.7 18.5h18.6M9.7 25h20.6M8.9 31h22.2" stroke-width=".9"/><path d="M17 36v-5h6v5" fill="${W}"/><path d="M16 8V6M20 7V3.5M24 8V6"/><path d="M2 36h36"/>`,
+  indore: `<path d="M7 36V10h26v26z" fill="${PEACH}"/><path d="M7 16h26M7 22h26M7 28h26" stroke-width=".8"/><path d="M11 14.5v-2.5M15.5 14.5v-2.5M20 14.5v-2.5M24.5 14.5v-2.5M29 14.5v-2.5M11 20.5V18M15.5 20.5V18M24.5 20.5V18M29 20.5V18M11 26.5V24M29 26.5V24" stroke-width=".9"/><path d="M15.5 36v-6q4.5-6 9 0v6" fill="${W}"/><path d="M5.5 10h29"/><path d="M9 10V7h4v3M18 10V6h4v4M27 10V7h4v3" fill="${OCHRE}"/><path d="M2 36h36"/>`,
+  goa: `<path d="M8 36V17h24v19z" fill="${RED}"/><path d="M12 17v-5h16v5z" fill="${RED}"/><path d="M15 12l5-4.2 5 4.2z" fill="${RED}"/><path d="M20 7.8V3M18.3 4.6h3.4"/><path d="M8 24h24" stroke-width=".7"/><path d="M11.5 22v-3M28.5 22v-3M11.5 31v-3.5M28.5 31v-3.5M20 15.5v-2" stroke-width=".9"/><path d="M17 36v-6.5q3-3.6 6 0V36" fill="${W}"/><path d="M2 36h36"/>`,
   singapore: `<path d="M9 34 11 14h5l-1 20M17.5 34l1-20h5l1 20M26 34l-1-20h5l2 20" fill="${W}"/><path d="M6 12q14-3.5 29 0v2.2H6z" fill="${SLATE}"/><path d="M2 36q9-3 18 0t18 0" stroke="${SLATE}"/>`,
   bali: `<path d="M5 36v-6h2.4v-5h2.4v-5.5h2.4v-6h2.4V8h2.4v28z" fill="${PEACH}"/><path d="M35 36v-6h-2.4v-5h-2.4v-5.5h-2.4v-6h-2.4V8h-2.4v28z" fill="${PEACH}"/><path d="M17 36h6"/><path d="M2 36h36"/><path d="M19 30q1-3 2 0" stroke-width=".8"/>`,
 };
@@ -48,6 +50,7 @@ const PARK_ICONS = {
 };
 const SAFFRON = '#9a4317';
 const SACRED_ICONS = {
+  tirupati: `<path d="M9 36v-8h22v8" fill="${OCHRE}"/><path d="M12 28v-6h16v6" fill="${OCHRE}"/><path d="M15 22v-5h10v5" fill="${OCHRE}"/><path d="M14.5 17q5.5-9 11 0z" fill="${OCHRE}"/><path d="M20 8.6V4.5"/><path d="M18.2 6.2 20 4.5l1.8 1.7"/><path d="M12 31.5h4M24 31.5h4" stroke-width=".8"/><path d="M18 36v-4.5q2-2.6 4 0V36" fill="${W}"/><path d="M2 36h36"/>`,
   akshardham: `<path d="M20 2.5v4"/><path d="M20 2.5l4.5 1.3L20 5.1z" fill="${RED}" stroke-width=".7"/><path d="M14.5 17Q16 8 20 6.5Q24 8 25.5 17z" fill="${OCHRE}"/><path d="M17 11.5h6M15.8 14.5h8.4" stroke-width=".7"/><path d="M6.5 27v-5.5q0-4.5 4.5-6 4.5 1.5 4.5 6V27M24.5 27v-5.5q0-4.5 4.5-6 4.5 1.5 4.5 6V27" fill="${PEACH}"/><path d="M11 15.5v-2M29 15.5v-2"/><path d="M14.5 17h11v10h-11z" fill="${W}"/><path d="M18 27v-4.5q2-2.5 4 0V27M9.5 27v-2.5q1.5-1.6 3 0V27M27.5 27v-2.5q1.5-1.6 3 0V27" stroke-width=".8"/><path d="M5 27h30v3.5H5zM3 30.5h34V34H3z" fill="${W}"/>`
 };
 const PARKS = [
@@ -56,7 +59,7 @@ const PARKS = [
   {n: 'Yellowstone', st: 'WY', x: 263.2, y: 156, ix: 263, iy: 156, k: 'yellowstone', lm: 'Yellowstone National Park', f: 'The world\u2019s first national park, set aside in 1872. Old Faithful erupts roughly every 90 minutes.'},
   {n: 'El Yunque', st: 'PR', x: 924.6, y: 541.5, ix: 958, iy: 494, k: 'yunque', lm: 'El Yunque National Forest', f: 'The only tropical rainforest in the U.S. National Forest System.'}
 ];
-const V = '?v=20261218';
+const V = '?v=20261218b';
 const STATES = { WA: 'Washington', OR: 'Oregon', CA: 'California', NV: 'Nevada', AZ: 'Arizona', UT: 'Utah', CO: 'Colorado', TX: 'Texas', LA: 'Louisiana', FL: 'Florida', GA: 'Georgia', TN: 'Tennessee', IL: 'Illinois', AK: 'Alaska', MN: 'Minnesota', PA: 'Pennsylvania', NJ: 'New Jersey', PR: 'Puerto Rico', DC: 'District of Columbia', NY: 'New York', MA: 'Massachusetts' };
 
 const PLATES = {
@@ -87,12 +90,14 @@ const PLATES = {
     {"n": "Gandhinagar", "st": "GJ", "sn": "Gujarat", "x": 275.3, "y": 382.6, "k": "college", "ix": 222, "iy": 330, "lm": "DA-IICT", "f": "Where I studied for my B.Tech in Information & Communication Technology, 2012–2016."},
     {"n": "Delhi", "st": "DL", "sn": "Delhi", "x": 369.4, "y": 259.1, "k": "delhi", "ix": 318, "iy": 232, "lm": "India Gate", "f": "A 42-metre war memorial arch on Kartavya Path, completed in 1931."},
     {"n": "Agra", "st": "UP", "sn": "Uttar Pradesh", "x": 385.8, "y": 292.6, "k": "agra", "ix": 446, "iy": 318, "lm": "Taj Mahal", "f": "Built in white marble by Shah Jahan in the 1600s; a UNESCO World Heritage Site."},
+    {"n": "Indore", "st": "MP", "sn": "Madhya Pradesh", "x": 341.6, "y": 393.7, "k": "indore", "ix": 341.6, "iy": 393.7, "lm": "Rajwada", "f": "The seven-storey palace gateway of the Holkar rulers, at the heart of the old city."},
     {"n": "Hyderabad", "st": "TS", "sn": "Telangana", "x": 395.6, "y": 510.6, "k": "hyderabad", "ix": 462, "iy": 482, "lm": "Charminar", "f": "The four-minaret monument at the heart of the old city, built in 1591."},
     {"n": "Chennai", "st": "TN", "sn": "Tamil Nadu", "x": 432.3, "y": 602.3, "k": "chennai", "ix": 498, "iy": 588, "lm": "Kapaleeshwarar Temple", "f": "Its towering, sculpted gopuram rises over Mylapore, one of the city’s oldest neighbourhoods."},
     {"n": "Bengaluru", "st": "KA", "sn": "Karnataka", "x": 377.3, "y": 604.7, "k": "bengaluru", "ix": 318, "iy": 640, "lm": "Vidhana Soudha", "f": "The granite seat of Karnataka’s legislature, completed in 1956."},
+    {"n": "Goa", "st": "GA", "sn": "Goa", "x": 299.8, "y": 551.2, "k": "goa", "ix": 299.8, "iy": 551.2, "lm": "Basilica of Bom Jesus", "f": "A UNESCO World Heritage church in Old Goa, consecrated in 1605, that holds the relics of St. Francis Xavier."},
     {"n": "Mumbai", "st": "MH", "sn": "Maharashtra", "x": 280.3, "y": 473.9, "k": "mumbai", "ix": 212, "iy": 500, "lm": "Gateway of India", "f": "Built in 1924 on the waterfront at Apollo Bunder, overlooking the Arabian Sea."}],
     parks: [],
-    sacred: [{"n": "Akshardham", "st": "DL", "sn": "Delhi", "x": 377.8, "y": 259.1, "k": "akshardham", "ix": 428, "iy": 238, "lm": "Swaminarayan Akshardham, Delhi", "f": "Opened in 2005 on the banks of the Yamuna, carved from pink sandstone and white marble."}] },
+    sacred: [{"n": "Tirupati", "st": "AP", "sn": "Andhra Pradesh", "x": 413.3, "y": 589.6, "k": "tirupati", "ix": 413.3, "iy": 589.6, "lm": "Sri Venkateswara Temple, Tirumala", "f": "Set on the Tirumala hills, it is one of the most visited pilgrimage sites in the world."}, {"n": "Akshardham", "st": "DL", "sn": "Delhi", "x": 377.8, "y": 259.1, "k": "akshardham", "ix": 428, "iy": 238, "lm": "Swaminarayan Akshardham, Delhi", "f": "Opened in 2005 on the banks of the Yamuna, carved from pink sandstone and white marble."}] },
   sea: { name: 'Singapore & Bali', icon: 'singapore', route: false, short: 'Singapore & Bali', stamp: 'ASIA', from: 'Southeast Asia', map: 'assets/sea-map.svg', W: 975, H: 610,
     cities: [{"n": "Singapore", "st": "SG", "sn": "Singapore", "x": 342.8, "y": 209.2, "k": "singapore", "ix": 418, "iy": 262, "lm": "Marina Bay Sands", "f": "Three towers joined by a 340-metre SkyPark, opened in 2010 on Marina Bay.", "co": "SINGAPORE"},
     {"n": "Bali", "st": "BA", "sn": "Bali, Indonesia", "x": 736.5, "y": 553.2, "k": "bali", "ix": 812, "iy": 488, "lm": "Candi bentar", "f": "Bali’s split gates mark the entrance to temples and palaces across the island.", "co": "INDONESIA"}],
