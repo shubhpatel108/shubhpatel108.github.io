@@ -241,6 +241,20 @@ addEventListener('hashchange', route);
   if (PLATES[id]) { plateEl('world').hidden = true; plateEl(id).hidden = false; current = id; }
   markTabs(current);
 }
+// The plane flies Ahmedabad → Seattle once; on landing, open the US map for visitors
+// who haven't touched anything yet (many didn't realise the countries can be opened).
+{
+  const motion = $('#flight-motion');
+  let touched = false;
+  ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { once: true, capture: true }));
+  if (motion) motion.addEventListener('endEvent', () => {
+    const wall = $('.wall').getBoundingClientRect();
+    const mapInView = wall.top < innerHeight * .6 && wall.bottom > innerHeight * .4;
+    if (!touched && current === 'world' && mapInView) location.hash = 'usa';
+    motion.setAttribute('repeatCount', 'indefinite');   // keep flying for anyone who comes back to the world
+    motion.beginElement();
+  });
+}
 $$('[data-plate="world"] [data-go]').forEach(g => {
   g.addEventListener('click', () => { location.hash = g.dataset.go; });
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); location.hash = g.dataset.go; } });
