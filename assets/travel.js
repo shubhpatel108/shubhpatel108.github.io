@@ -37,6 +37,7 @@ const ICONS = {
   bengaluru: `<path d="M4 36V23h32v13" fill="${W}"/><path d="M14 23v-4h12v4" fill="${W}"/><path d="M15 19q0-8 5-9 5 1 5 9z" fill="${SAGE}"/><path d="M20 10V6"/><path d="M8 36V27M12 36V27M16 36V27M24 36V27M28 36V27M32 36V27" stroke-width=".9"/><path d="M5 23q2-4 4 0M31 23q2-4 4 0"/><path d="M2 36h36"/>`,
   chennai: `<path d="M8 36 12 11h16l4 25z" fill="${PEACH}"/><path d="M12 11q8-6 16 0"/><path d="M10.7 18.5h18.6M9.7 25h20.6M8.9 31h22.2" stroke-width=".9"/><path d="M17 36v-5h6v5" fill="${W}"/><path d="M16 8V6M20 7V3.5M24 8V6"/><path d="M2 36h36"/>`,
   indore: `<path d="M7 36V10h26v26z" fill="${PEACH}"/><path d="M7 16h26M7 22h26M7 28h26" stroke-width=".8"/><path d="M11 14.5v-2.5M15.5 14.5v-2.5M20 14.5v-2.5M24.5 14.5v-2.5M29 14.5v-2.5M11 20.5V18M15.5 20.5V18M24.5 20.5V18M29 20.5V18M11 26.5V24M29 26.5V24" stroke-width=".9"/><path d="M15.5 36v-6q4.5-6 9 0v6" fill="${W}"/><path d="M5.5 10h29"/><path d="M9 10V7h4v3M18 10V6h4v4M27 10V7h4v3" fill="${OCHRE}"/><path d="M2 36h36"/>`,
+  mysore: `<path d="M5 36V22h30v14z" fill="${W}"/><path d="M14 22v-7h12v7" fill="${W}"/><path d="M14.5 15q5.5-9 11 0z" fill="${RED}"/><path d="M20 8.2V5"/><path d="M5 22q2.5-5 5 0M30 22q2.5-5 5 0" fill="${RED}"/><path d="M7.5 17v-2M32.5 17v-2"/><path d="M9 36v-5q2-3 4 0v5M17.5 36v-6q2.5-3.5 5 0v6M27 36v-5q2-3 4 0v5" fill="${OCHRE}"/><path d="M5 27h30" stroke-width=".7"/><path d="M2 36h36"/>`,
   goa: `<path d="M8 36V17h24v19z" fill="${RED}"/><path d="M12 17v-5h16v5z" fill="${RED}"/><path d="M15 12l5-4.2 5 4.2z" fill="${RED}"/><path d="M20 7.8V3M18.3 4.6h3.4"/><path d="M8 24h24" stroke-width=".7"/><path d="M11.5 22v-3M28.5 22v-3M11.5 31v-3.5M28.5 31v-3.5M20 15.5v-2" stroke-width=".9"/><path d="M17 36v-6.5q3-3.6 6 0V36" fill="${W}"/><path d="M2 36h36"/>`,
   singapore: `<path d="M9 34 11 14h5l-1 20M17.5 34l1-20h5l1 20M26 34l-1-20h5l2 20" fill="${W}"/><path d="M6 12q14-3.5 29 0v2.2H6z" fill="${SLATE}"/><path d="M2 36q9-3 18 0t18 0" stroke="${SLATE}"/>`,
   bali: `<path d="M5 36v-6h2.4v-5h2.4v-5.5h2.4v-6h2.4V8h2.4v28z" fill="${PEACH}"/><path d="M35 36v-6h-2.4v-5h-2.4v-5.5h-2.4v-6h-2.4V8h-2.4v28z" fill="${PEACH}"/><path d="M17 36h6"/><path d="M2 36h36"/><path d="M19 30q1-3 2 0" stroke-width=".8"/>`,
@@ -94,6 +95,7 @@ const PLATES = {
     {"n": "Hyderabad", "st": "TS", "sn": "Telangana", "x": 395.6, "y": 510.6, "k": "hyderabad", "ix": 462, "iy": 482, "lm": "Charminar", "f": "The four-minaret monument at the heart of the old city, built in 1591."},
     {"n": "Chennai", "st": "TN", "sn": "Tamil Nadu", "x": 432.3, "y": 602.3, "k": "chennai", "ix": 498, "iy": 588, "lm": "Kapaleeshwarar Temple", "f": "Its towering, sculpted gopuram rises over Mylapore, one of the city’s oldest neighbourhoods."},
     {"n": "Bengaluru", "st": "KA", "sn": "Karnataka", "x": 377.3, "y": 604.7, "k": "bengaluru", "ix": 318, "iy": 640, "lm": "Vidhana Soudha", "f": "The granite seat of Karnataka’s legislature, completed in 1956."},
+    {"n": "Mysore", "st": "KA", "sn": "Karnataka", "x": 357.6, "y": 618.9, "k": "mysore", "ix": 357.6, "iy": 618.9, "lm": "Mysore Palace", "f": "The Wodeyar kings' Indo-Saracenic palace, lit by nearly 100,000 bulbs on Sunday evenings and during Dasara."},
     {"n": "Goa", "st": "GA", "sn": "Goa", "x": 299.8, "y": 551.2, "k": "goa", "ix": 299.8, "iy": 551.2, "lm": "Basilica of Bom Jesus", "f": "A UNESCO World Heritage church in Old Goa, consecrated in 1605, that holds the relics of St. Francis Xavier."},
     {"n": "Mumbai", "st": "MH", "sn": "Maharashtra", "x": 280.3, "y": 473.9, "k": "mumbai", "ix": 212, "iy": 500, "lm": "Gateway of India", "f": "Built in 1924 on the waterfront at Apollo Bunder, overlooking the Arabian Sea."}],
     parks: [],
@@ -274,19 +276,25 @@ addEventListener('hashchange', route);
   const path = $('#flight'), plane = $('.plane');
   const FLIGHT = 12800;                       // ms per crossing
   let touched = false, landed = false;
-  ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { once: true, capture: true }));
+  // Only a deliberate interaction with the atlas itself cancels the tour (not a stray click elsewhere).
+  const stage = $('.chart--world');
+  ['pointerdown', 'keydown'].forEach(t => stage && stage.addEventListener(t, () => { touched = true; }, { capture: true }));
   const land = () => {
-    if (landed) return; landed = true;
-    const wall = $('.wall').getBoundingClientRect();
-    const mapInView = wall.top < innerHeight * .6 && wall.bottom > innerHeight * .4;
+    if (landed) return;
+    if (document.hidden) return;              // wait until the tab is actually being looked at
+    landed = true;
+    const r = stage.getBoundingClientRect();
+    const mapInView = r.top < innerHeight && r.bottom > 0;
     if (!touched && current === 'world' && mapInView) location.hash = 'usa';
   };
   if (path && plane) {
-    const L = path.getTotalLength(), t0 = performance.now();
+    const L = path.getTotalLength();
+    let t = 0, last = null;
     const step = now => {
-      const t = now - t0;
+      if (last !== null && !document.hidden) t += Math.min(now - last, 100);
+      last = now;
       if (t >= FLIGHT) land();
-      if (current === 'world' && !reduce) {
+      if (current === 'world') {
         const d = ((t % FLIGHT) / FLIGHT) * L;
         const p = path.getPointAtLength(d), q = path.getPointAtLength(Math.min(L, d + 1));
         const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;

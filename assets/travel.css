@@ -192,7 +192,7 @@
 .home-mark path { fill: #f1e6cb; stroke: #2b1f10; stroke-width: 1.3; stroke-linejoin: round; }
 .pin-label { font: italic 400 11px/1 "IM Fell English", Georgia, serif; fill: #3e2f1c; paint-order: stroke; stroke: #f1e6cb; stroke-width: 3px; }
 .tack--home { fill: #2b1f10; }
-@media (prefers-reduced-motion: reduce) { .plane { display: none; } .plate { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .plate { transition: none; } }
 
 /* temples & pilgrimages */
 .sacred-dot { fill: #c2621f; stroke: #f3eada; stroke-width: 1.2; }
