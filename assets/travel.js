@@ -115,24 +115,45 @@ for (const [id, p] of Object.entries(PLATES)) {
 
 // ---------- drawing a plate ----------
 const S = 34, PS = 30;
+// Icons sit right on their place. Where places crowd together (Ahmedabad and
+// Gandhinagar, Philadelphia and New York), they are nudged apart just enough not to overlap.
+function placeIcons(p) {
+  // each mark is a box: the icon, plus its always-visible name for parks
+  const pts = p.all.map(c => {
+    const s = c.park || c.sacred ? PS : S;
+    const w = c.park ? Math.max(s, c.n.length * 6.4) : s, h = c.park ? s + 18 : s;
+    return { x: c.x, y: c.y, ox: c.x, oy: c.y, w: w + 4, h: h + 4, dy: c.park ? 9 : 0 };
+  });
+  for (let it = 0; it < 300; it++) {
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j];
+      const dx = b.x - a.x, dy = (b.y + b.dy) - (a.y + a.dy);
+      const ox = (a.w + b.w) / 2 - Math.abs(dx), oy = (a.h + b.h) / 2 - Math.abs(dy);
+      if (ox <= 0 || oy <= 0) continue;
+      if (ox < oy) { const m = (ox / 2) * (dx < 0 ? -1 : 1) || ox / 2; a.x -= m; b.x += m; }
+      else { const m = (oy / 2) * (dy < 0 ? -1 : 1) || oy / 2; a.y -= m; b.y += m; }
+    }
+    pts.forEach(q => { q.x += (q.ox - q.x) * .02; q.y += (q.oy - q.y) * .02;
+      q.x = Math.min(p.W - q.w / 2, Math.max(q.w / 2, q.x)); q.y = Math.min(p.H - q.h / 2, Math.max(q.h / 2 - q.dy, q.y)); });
+  }
+  return pts;
+}
 function drawPlate(p) {
   const el = $(`[data-plate="${p.id}"]`);
   const marks = $('.marks', el);
-  const route = 'M' + p.cities.filter(c => !c.inset).map(c => `${c.x} ${c.y}`).join('L');
+  const pos = placeIcons(p);
+  const at = c => pos[p.all.indexOf(c)];
+  const route = 'M' + p.cities.filter(c => !c.inset).map(c => `${at(c).x.toFixed(1)} ${at(c).y.toFixed(1)}`).join('L');
   marks.innerHTML =
     (p.cities.length > 1 && p.route !== false ? `<path class="route" d="${route}"/>` : '') +
-    p.all.map(c => Math.hypot(c.ix - c.x, c.iy - c.y) > 12 ? `<path class="leader${c.park ? ' leader--park' : c.sacred ? ' leader--sacred' : ''}" d="M${c.x} ${c.y}L${c.ix} ${c.iy}"/>` : '').join('') +
     p.all.map((c, i) => {
       const s = c.park || c.sacred ? PS : S, kind = c.park ? ' spot--park' : c.sacred ? ' spot--sacred' : '';
-      const mark = c.park ? `<circle class="park-dot" cx="${c.x}" cy="${c.y}" r="2.6"/>`
-        : c.sacred ? `<circle class="sacred-dot" cx="${c.x}" cy="${c.y}" r="3.4"/>`
-        : `<circle class="tack__shadow" cx="${c.x + 1.5}" cy="${c.y + 2.5}" r="${c.home ? 7 : 5}"/><circle class="tack${c.home ? ' tack--home' : ''}" cx="${c.x}" cy="${c.y}" r="${c.home ? 7 : 5}"/>`;
-      const edge = c.ix > p.W - 50;
-      return `<g class="spot${kind}" data-p="${p.id}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.n)}, ${esc(c.lm)}">
-      <circle class="spot__glow" cx="${c.ix}" cy="${c.iy}" r="${s * .72}"/>
-      <g transform="translate(${c.ix} ${c.iy})"><g class="spot__ic"><use href="#i-${c.k}" x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}"/></g></g>
-      ${mark}
-      <text class="spot__name" x="${edge ? c.ix + s / 2 : c.ix}" y="${c.iy + s / 2 + (c.park || c.sacred ? 9 : 12)}"${edge ? ' text-anchor="end"' : ''}>${esc(c.n)}</text></g>`;
+      const x = +pos[i].x.toFixed(1), y = +pos[i].y.toFixed(1);
+      const edge = x > p.W - 50;
+      return `<g class="spot${kind}${c.home ? ' spot--home' : ''}" data-p="${p.id}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(c.n)}, ${esc(c.lm)}">
+      <circle class="spot__glow" cx="${x}" cy="${y}" r="${s * .72}"/>
+      <g transform="translate(${x} ${y})"><g class="spot__ic"><use href="#i-${c.k}" x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}"/></g></g>
+      <text class="spot__name" x="${edge ? x + s / 2 : x}" y="${y + s / 2 + (c.park || c.sacred ? 9 : 12)}"${edge ? ' text-anchor="end"' : ''}>${esc(c.n)}</text></g>`;
     }).join('');
   // region names on hover
   if (p.hover) fetch(p.hover + V).then(r => r.json()).then(list => {
