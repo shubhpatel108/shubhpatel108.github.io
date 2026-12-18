@@ -703,3 +703,5 @@ body:has(#more) .footer { margin-top: 0; }
 :root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
 :root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 .nav__end { display: flex; align-items: center; gap: 12px; }
+.stat__src { font: 400 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-bottom: 1px dotted currentColor; margin-left: 4px; white-space: nowrap; }
+.stat__src:hover { color: var(--accent); }
