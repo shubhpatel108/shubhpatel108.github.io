@@ -262,19 +262,35 @@ addEventListener('hashchange', route);
   if (PLATES[id]) { plateEl('world').hidden = true; plateEl(id).hidden = false; current = id; }
   markTabs(current);
 }
-// The plane flies Ahmedabad → Seattle once; on landing, open the US map for visitors
-// who haven't touched anything yet (many didn't realise the countries can be opened).
+// The plane flies Ahmedabad → Seattle, drawn by script so it behaves the same in every browser.
+// On its first landing it opens the US map for visitors who haven't touched anything yet
+// (many didn't realise the countries can be opened); after that it just keeps flying.
 {
-  const motion = $('#flight-motion');
-  let touched = false;
+  const path = $('#flight'), plane = $('.plane');
+  const FLIGHT = 12800;                       // ms per crossing
+  let touched = false, landed = false;
   ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { touched = true; }, { once: true, capture: true }));
-  if (motion) motion.addEventListener('endEvent', () => {
+  const land = () => {
+    if (landed) return; landed = true;
     const wall = $('.wall').getBoundingClientRect();
     const mapInView = wall.top < innerHeight * .6 && wall.bottom > innerHeight * .4;
     if (!touched && current === 'world' && mapInView) location.hash = 'usa';
-    motion.setAttribute('repeatCount', 'indefinite');   // keep flying for anyone who comes back to the world
-    motion.beginElement();
-  });
+  };
+  if (path && plane) {
+    const L = path.getTotalLength(), t0 = performance.now();
+    const step = now => {
+      const t = now - t0;
+      if (t >= FLIGHT) land();
+      if (current === 'world' && !reduce) {
+        const d = ((t % FLIGHT) / FLIGHT) * L;
+        const p = path.getPointAtLength(d), q = path.getPointAtLength(Math.min(L, d + 1));
+        const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+        plane.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  } else setTimeout(land, FLIGHT);
 }
 $$('[data-plate="world"] [data-go]').forEach(g => {
   g.addEventListener('click', () => { location.hash = g.dataset.go; });
