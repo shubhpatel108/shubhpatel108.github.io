@@ -39,12 +39,33 @@
   if (box && box.showModal) {
     const img = box.querySelector('img');
     const cap = box.querySelector('p');
-    document.querySelectorAll('.shot').forEach(btn => btn.addEventListener('click', () => {
+    const shots = [...document.querySelectorAll('.shot')];
+    let at = 0;
+    const show = i => {
+      at = (i + shots.length) % shots.length;
+      const btn = shots[at];
       img.src = btn.dataset.src;
       img.alt = cap.textContent = btn.querySelector('span').textContent;
-      box.showModal();
-    }));
+      const next = shots[(at + 1) % shots.length];
+      if (next) new Image().src = next.dataset.src;   // preload the next one
+    };
+    shots.forEach((btn, i) => btn.addEventListener('click', () => { show(i); box.showModal(); }));
+    box.querySelector('.lightbox__prev')?.addEventListener('click', () => show(at - 1));
+    box.querySelector('.lightbox__next')?.addEventListener('click', () => show(at + 1));
+    box.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+    });
+    // swipe on phones
+    let x0 = null;
+    box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+    });
     box.addEventListener('click', e => { if (e.target === box) box.close(); });
+    box.addEventListener('close', () => shots[at]?.focus());
   }
 
   const y = document.getElementById('year');
