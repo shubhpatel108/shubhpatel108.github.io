@@ -1,0 +1,31 @@
+/* Atlas by night: preview */
+.travel {
+  --ink: #e9e3d2; --sepia: #a9b4cc; --oxblood: #f0b765;
+  background: radial-gradient(ellipse 80% 50% at 50% 30%, #13203a 0, #0b1324 55%, #070d19 100%) !important;
+  color: var(--ink);
+}
+.travel .nav { background: rgba(8,13,25,.8); }
+.travel .nav a, .travel .nav__brand { color: #d8deea; }
+.travel .btn--small { background: #f0b765; border-color: #f0b765; color: #0b1324; }
+.cartouche, .atlas-head h1 { color: #efe6cf; }
+.cartouche::after { color: #f0b765; }
+.overlay text { fill: #dfe6f3; }
+.sea text { fill: #7f96c2; }
+.ship, .rose { stroke: #9fb0d0; }
+.route { stroke: #f0b765; opacity: .85; filter: drop-shadow(0 0 2px rgba(240,183,101,.8)); }
+.spot__glow { opacity: 0; }
+.spot__ic { filter: drop-shadow(0 0 3px rgba(255,200,120,.55)) drop-shadow(0 0 9px rgba(255,170,80,.35)); }
+.spot__name { stroke: #0b1324; fill: #f3ead2; }
+.spot--park .spot__name { fill: #9fd6b0; }
+.spot--sacred .spot__name { fill: #ffbf7a; }
+.region-tip text { fill: #f3ead2; paint-order: stroke; stroke: #0b1324; stroke-width: 4px; }
+.regions path:hover { fill: rgba(240,183,101,.10); stroke: rgba(240,183,101,.65); }
+.land-label text { fill: #8ea0c4; }
+.tally, .atlas-tabs a { color: var(--sepia); }
+.ledger-wrap h2 { border-bottom-color: #3a4a6b; color: #efe6cf; }
+.ledger svg, .atlas-index svg { background: #f3ead2; box-shadow: 0 0 0 1px #6c7da0, 0 0 14px rgba(240,183,101,.25); }
+.ledger-parks-title, h2.ledger--parks, .ledger--parks small { color: #9fd6b0; }
+.ledger--sacred small { color: #ffbf7a; }
+.plate__back-text { background: #101a30; border-color: rgba(240,183,101,.5); }
+.locator { background: #101a30 !important; }
+.footer--slim .footer__base { border-top-color: #2c3a58; }

@@ -64,7 +64,7 @@ const V = '?v=20261218b';
 const STATES = { WA: 'Washington', OR: 'Oregon', CA: 'California', NV: 'Nevada', AZ: 'Arizona', UT: 'Utah', CO: 'Colorado', TX: 'Texas', LA: 'Louisiana', FL: 'Florida', GA: 'Georgia', TN: 'Tennessee', IL: 'Illinois', AK: 'Alaska', MN: 'Minnesota', PA: 'Pennsylvania', NJ: 'New Jersey', PR: 'Puerto Rico', DC: 'District of Columbia', NY: 'New York', MA: 'Massachusetts' };
 
 const PLATES = {
-  usa: { name: 'The United States', icon: 'seattle', short: 'United States', stamp: 'USA', from: 'from Seattle', map: 'assets/travel-map.svg', W: 975, H: 610, hover: 'assets/us-states.json',
+  usa: { name: 'The United States', icon: 'seattle', short: 'United States', stamp: 'USA', from: 'from Seattle', map: 'assets/travel-map-night.svg', W: 975, H: 610, hover: 'assets/us-states.json',
     cities: [{"n": "Seattle", "st": "WA", "x": 97.6, "y": 46.3, "k": "seattle", "ix": 172, "iy": 52, "lm": "Space Needle", "f": "Built for the 1962 World’s Fair, it stands 605 feet over the city.", "home": true},
     {"n": "Portland", "st": "OR", "x": 79.4, "y": 90.3, "k": "portland", "ix": 35, "iy": 100, "lm": "Mount Hood", "f": "Oregon’s highest peak at 11,249 feet, visible from downtown on a clear day."},
     {"n": "San Francisco", "st": "CA", "x": 34.8, "y": 261.4, "k": "sf", "ix": 25, "iy": 300, "lm": "Golden Gate Bridge", "f": "Opened in 1937 and painted International Orange to stand out in the fog."},
