@@ -525,7 +525,7 @@ p.links { margin-left: 0; }
     radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
     var(--paper-2);
   border-color: var(--rule);
-  --seal-face: #d9ccb4; --seal-ink: #3a2f22; --seal-title: var(--ink); --seal-sub: var(--muted);
+  --seal-face: #f3d5bd; --seal-ink: #6b2c0f; --seal-title: var(--ink); --seal-sub: var(--muted);
   --seal-rim: var(--accent); --seal-shadow: rgba(90, 65, 35, .18);
 }
 .tile--creds .tile__label { color: var(--muted); }
