@@ -522,30 +522,27 @@ p.links { margin-left: 0; }
 .tile--creds {
   grid-column: span 12; padding: 30px clamp(24px, 4vw, 48px) 40px;
   background:
-    radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%),
-    var(--paper-2);
-  border-color: var(--rule);
-  --seal-face: #f3d5bd; --seal-ink: #6b2c0f; --seal-title: var(--ink); --seal-sub: var(--muted);
-  --seal-rim: var(--accent); --seal-shadow: rgba(90, 65, 35, .18);
+    radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    #171614;
+  border-color: #171614;
+  --seal-face: #f5f1ea; --seal-ink: #171614; --seal-title: #f5f1ea; --seal-sub: #a39d92;
 }
-.tile--creds .tile__label { color: var(--muted); }
+.tile--creds .tile__label { color: #a39d92; }
 .tile--creds .seals { margin-top: 26px; }
 .tile--creds .seal__face { fill: var(--seal-face); stroke: transparent; }
 .tile--creds .seal__core, .tile--creds .seal__ring text { fill: var(--seal-ink); }
 .tile--creds .seal__inner { stroke: color-mix(in srgb, var(--seal-ink) 30%, transparent); }
-.tile--creds .seal__edge { stroke: color-mix(in srgb, var(--seal-rim) 55%, transparent); }
+.tile--creds .seal__edge { stroke: color-mix(in srgb, var(--seal-face) 35%, transparent); }
 .tile--creds .seal__title { color: var(--seal-title); }
 .tile--creds .seal__sub { color: var(--seal-sub); }
-.tile--creds .seal__art { filter: drop-shadow(0 12px 22px var(--seal-shadow)); }
+.tile--creds .seal__art { filter: drop-shadow(0 12px 22px rgba(0,0,0,.45)); }
 .tile--creds .seal:hover .seal__art { filter: drop-shadow(0 16px 30px color-mix(in srgb, var(--accent) 45%, transparent)); }
 .tile--creds .seal:hover .seal__face { fill: var(--accent); }
 .tile--creds .seal:hover .seal__core, .tile--creds .seal:hover .seal__ring text { fill: #fff; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tile--creds { background: radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), #0b0a09; border-color: var(--rule); --seal-face: #f5f1ea; --seal-ink: #171614; --seal-title: #f5f1ea; --seal-sub: #a39d92; --seal-rim: #f5f1ea; --seal-shadow: rgba(0,0,0,.45); }
-  :root:not([data-theme="light"]) .tile--creds .tile__label { color: #a39d92; }
+  :root:not([data-theme="light"]) .tile--creds { background: radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), #0b0a09; border-color: var(--rule); }
 }
-:root[data-theme="dark"] .tile--creds { background: radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), #0b0a09; border-color: var(--rule); --seal-face: #f5f1ea; --seal-ink: #171614; --seal-title: #f5f1ea; --seal-sub: #a39d92; --seal-rim: #f5f1ea; --seal-shadow: rgba(0,0,0,.45); }
-:root[data-theme="dark"] .tile--creds .tile__label { color: #a39d92; }
+:root[data-theme="dark"] .tile--creds { background: radial-gradient(80% 140% at 0% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), #0b0a09; border-color: var(--rule); }
 
 .bento .stat { grid-column: span 3; border-radius: 26px; }
 
