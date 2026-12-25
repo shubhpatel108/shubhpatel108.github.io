@@ -607,8 +607,8 @@ p.links { margin-left: 0; }
 }
 .beyond__img { display: block; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; margin-bottom: 10px; background: var(--paper-2); }
 .beyond__img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(.95); transition: filter .5s, transform .8s cubic-bezier(.2,.7,.2,1); }
-.beyond__card--atlas .beyond__img { background: #efe2c4; }
-.beyond__card--atlas .beyond__img img { object-fit: contain; filter: none; padding: 6px; }
+.beyond__card--atlas .beyond__img { background: var(--paper-2); }
+.beyond__card--atlas .beyond__img img { object-fit: contain; padding: 6px; }
 .beyond__kicker, .beyond__title, .beyond__sub, .beyond__go { padding-inline: 10px; }
 .beyond__kicker { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .beyond__title { font: 400 28px/1.1 var(--serif); }
