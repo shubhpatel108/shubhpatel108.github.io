@@ -217,7 +217,7 @@ p.links { margin-left: 0; }
 /* ── Talks ── */
 .talks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .talk { display: grid; gap: 18px; align-content: start; }
-.talk img { aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); width: 100%; }
+.talk img { aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius); width: 100%; height: auto; }
 .talk > div { display: grid; gap: 8px; }
 .talk p { color: var(--ink-2); font-size: 15px; }
 .talk .talk__venue { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
