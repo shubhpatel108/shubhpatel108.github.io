@@ -722,3 +722,9 @@ body:has(#more) .footer { margin-top: 0; }
 .lightbox__next { right: clamp(10px, 3vw, 36px); }
 .lightbox__nav:hover, .lightbox__nav:focus-visible { background: var(--accent); border-color: var(--accent); outline: none; }
 @media (max-width: 640px) { .lightbox__nav { top: auto; bottom: 18px; transform: none; width: 42px; height: 42px; } }
+
+/* From the vault: one personal memory, set apart from the talks */
+.vault { display: block; max-width: 600px; margin: 34px auto 0; padding: 40px 6px 56px; text-align: center; border-top: 1px dashed var(--rule); }
+.vault__label { margin: 0 0 30px; }
+.gallery--polaroid .vault__shot { --tilt: 1.2deg; display: block; width: 100%; margin: 0; }
+.gallery--polaroid .vault__shot img { aspect-ratio: auto; height: auto; filter: saturate(.8) sepia(.12) contrast(1.02); }
