@@ -45,7 +45,8 @@
       at = (i + shots.length) % shots.length;
       const btn = shots[at];
       img.src = btn.dataset.src;
-      img.alt = cap.textContent = btn.querySelector('span').textContent;
+      cap.textContent = btn.querySelector('span').textContent;
+      img.alt = btn.querySelector('img')?.alt || cap.textContent;
       const next = shots[(at + 1) % shots.length];
       if (next) new Image().src = next.dataset.src;   // preload the next one
     };
