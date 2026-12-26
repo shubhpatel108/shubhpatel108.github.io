@@ -790,3 +790,5 @@ body:has(#more) .footer { margin-top: 0; }
 @media (max-width: 900px) { .talks--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .talks--cards { grid-template-columns: 1fr; } }
 .talks--cards .talk__desc { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
+/* About gets the same full-bleed band as Recognition */
+#about { margin-top: 72px; padding-bottom: 88px; background: var(--paper-2); box-shadow: 0 0 0 100vmax var(--paper-2); clip-path: inset(0 -100vmax); }
