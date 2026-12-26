@@ -728,3 +728,8 @@ body:has(#more) .footer { margin-top: 0; }
 .vault__label { margin: 0 0 30px; }
 .gallery--polaroid .vault__shot { --tilt: 1.2deg; display: block; width: 100%; margin: 0; }
 .gallery--polaroid .vault__shot img { aspect-ratio: auto; height: auto; filter: saturate(.8) sepia(.12) contrast(1.02); }
+
+/* Hero thesis + proof line */
+.tile--intro .hero__lede { font: 400 clamp(24px, 2.6vw, 34px)/1.2 var(--serif); color: var(--ink); max-width: 24ch; }
+.tile--intro .hero__lede em { font-style: italic; color: var(--accent); }
+.hero__proof { margin-top: -14px; max-width: 46ch; font-size: 16px; line-height: 1.5; color: var(--muted); }
