@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script src="assets/theme.js?v=20261225a"></script>
-  <link rel="stylesheet" href="assets/site.css?v=20261226a">
+  <link rel="stylesheet" href="assets/site.css?v=20261226b">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -246,57 +246,42 @@
 
     <!-- ───────────── Work ───────────── -->
     <section class="section wrap" id="work">
-      <header class="section__head">
-        <h2 class="section__title">Work</h2>
-      </header>
-
-      <ol class="timeline">
-        <li class="role">
-          <div class="role__meta">
-            <span class="role__dates">Oct 2022 — Present</span>
-            <span class="role__place">Seattle, US</span>
-          </div>
-          <div class="role__body">
-            <h3 class="role__title">Senior Software Engineer <span class="role__org">Apple</span></h3>
-            <ul class="role__points">
-              <li>Build core systems behind App Store review, which reviewed 9M+ app submissions in 2025 for 2.5B+ active Apple devices.</li>
-              <li>Added review support for Apple Vision Pro apps, privacy manifests, and pre-orders by storefront.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="role">
-          <div class="role__meta">
-            <span class="role__dates">Aug 2016 — Sep 2022</span>
-            <span class="role__place">Bangalore → Seattle</span>
-          </div>
-          <div class="role__body">
-            <h3 class="role__title">Software Development Engineer I → II <span class="role__org">Amazon</span></h3>
-            <p class="role__phase">Seattle · 2019 – 2022 · Catalog quality</p>
-            <ul class="role__points">
-              <li>Led the catalog-quality ML program, built on low-latency decisioning and classification algorithms.</li>
-              <li>Improved multi-source reconciliation, correcting customer-visible data on 500M products.</li>
-              <li>Led high-throughput barcode validation in Amazon's catalog data-ingestion systems.</li>
-            </ul>
-            <p class="role__phase">Bangalore · 2016 – 2019 · Seller tools</p>
-            <ul class="role__points">
-              <li>Built the warehouse management system for Amazon sellers, launched in 5+ countries, and scaled it from 0 to 100K monthly users.</li>
-            </ul>
-          </div>
-        </li>
-        <li class="role role--earlier">
-          <div class="role__meta">
-            <span class="role__dates">2014 — 2016</span>
-            <span class="role__place">Earlier</span>
-          </div>
-          <div class="role__body">
-            <ul class="earlier">
-              <li><b>Google Summer of Code</b>, Berkman Klein Center at Harvard: 20 features for Book-a-Nook. <span class="links"><a href="gsoc/final-submission.pdf" target="_blank" rel="noopener">report</a><a href="https://www.youtube.com/watch?v=s4ZgtZ7T7b8" target="_blank" rel="noopener">video</a><a href="https://github.com/berkmancenter/bookanook" target="_blank" rel="noopener">code</a></span></li>
-              <li><b>Practo</b>, engineering intern: automated AWS environment replication, from 2.5 hours to 10 minutes. <span class="links"><a href="https://drive.google.com/file/d/0B2n81PJ3ea5bSlFlZnBOdldsRWc/view?resourcekey=0-1eMGeZdjlRUfZ5VByXW--A" target="_blank" rel="noopener">whitepaper</a><a href="https://drive.google.com/file/d/0B2n81PJ3ea5bdHNjTUxncmV0d1E/view?resourcekey=0-1VUPbleksFPHvCMSMSNoHw" target="_blank" rel="noopener">slides</a></span></li>
-              <li><b>Amazon</b>, engineering intern: internal notification automation.</li>
-              <li><b>Bookly</b>, co-founder and tech lead: open-source used-book marketplace adopted by 35+ universities in India. <span class="links"><a href="https://github.com/shubhpatel108/TheCollegeStore" target="_blank" rel="noopener">code</a></span></li>
-            </ul>
-          </div>
-        </li>
+      <header class="section__head"><h2 class="section__title">Work</h2></header>
+      <div class="cases">
+        <article class="case">
+          <p class="case__where">Apple · Seattle · 2022 – now</p>
+          <p class="case__hook">If you've shipped an iOS app lately,</p>
+          <p class="case__ans">it passed through review support I built.</p>
+          <dl class="case__stats"><div><dt>9M+</dt><dd>app submissions reviewed a year</dd></div><div><dt>170+</dt><dd>countries, each with its own rules</dd></div><div><dt>2</dt><dd>WWDCs of new features: 2023 & 2024</dd></div></dl>
+          <ul class="case__tags"><li>Vision Pro</li><li>Privacy manifests</li><li>Pre-orders</li><li>Win-back offers</li><li>EU Digital Markets Act</li><li>EU Digital Services Act</li></ul>
+        </article>
+        <article class="case">
+          <p class="case__where">Amazon · Seattle</p>
+          <p class="case__hook">If you've bought a branded product on Amazon,</p>
+          <p class="case__ans">I built the check that it's really theirs.</p>
+          <dl class="case__stats"><div><dt>50M+</dt><dd>barcode-hijack attempts blocked in 3 months</dd></div><div><dt>5M+</dt><dd>hijacked listings taken down</dd></div><div><dt>10K</dt><dd>brand owners protected</dd></div></dl>
+          <ul class="case__tags"><li>GS1 barcode ownership</li><li>Brand audits</li><li>Featured by GS1 US</li></ul>
+        </article>
+        <article class="case">
+          <p class="case__where">Amazon · Bangalore</p>
+          <p class="case__hook">If you've ordered from a small seller on Amazon India,</p>
+          <p class="case__ans">it may have shipped on software I helped write.</p>
+          <dl class="case__stats"><div><dt>0→100K</dt><dd>monthly users</dd></div><div><dt>23s→8s</dt><dd>page load on 3G</dd></div><div><dt>4</dt><dd>countries adopted it</dd></div></dl>
+          <ul class="case__tags"><li>SellerFlex</li><li>Order cancellations</li><li>Pick, pack & ship</li></ul>
+        </article>
+        <article class="case">
+          <p class="case__where">Amazon · Seattle</p>
+          <p class="case__hook">If you've trusted the colour in a product title,</p>
+          <p class="case__ans">I built the systems that check it.</p>
+          <dl class="case__stats"><div><dt>500M</dt><dd>products in the catalog</dd></div><div><dt>55M</dt><dd>data points refined</dd></div><div><dt>17</dt><dd>countries</dd></div></dl>
+          <ul class="case__tags"><li>Multi-source reconciliation</li><li>Audit tools</li><li>Machine learning</li></ul>
+        </article>
+      </div>
+      <ol class="tl">
+        <li><span>2022 – now</span><b>Apple</b><em>Senior Software Engineer · Seattle</em></li>
+        <li><span>2019 – 22</span><b>Amazon</b><em>Catalog quality & brand protection · Seattle</em></li>
+        <li><span>2016 – 19</span><b>Amazon</b><em>SellerFlex · Bangalore</em></li>
+        <li><span>2014 – 16</span><b>Earlier</b><em>Google Summer of Code (Harvard) · Practo · Bookly</em></li>
       </ol>
     </section>
 
