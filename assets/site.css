@@ -774,3 +774,18 @@ body:has(#more) .footer { margin-top: 0; }
 .tl em{grid-column:2}
 }
 
+
+/* Speaking as cards */
+.talks--cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.talks--cards .talk { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--rule); border-radius: 20px; background: var(--card); overflow: hidden; transition: transform .4s, box-shadow .4s, border-color .4s; }
+.talks--cards .talk:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 35%, var(--rule)); box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--accent) 45%, transparent); }
+.talks--cards .talk img { border-radius: 0; aspect-ratio: 16 / 10; }
+.talks--cards .talk__body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
+.talks--cards .talk__venue { font: 500 11px/1.45 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.talks--cards .talk__title { font-size: 21px; line-height: 1.2; }
+.talks--cards .links { margin-top: auto; padding-top: 8px; gap: 6px; font: 500 12px/1 var(--sans, inherit); }
+.talks--cards .links a { padding: 6px 12px; border: 1px solid var(--rule); border-radius: 99px; color: var(--ink-2); text-transform: capitalize; }
+.talks--cards .links a::before, .talks--cards .links a::after { content: none; }
+.talks--cards .links a:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+@media (max-width: 1100px) { .talks--cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .talks--cards { grid-template-columns: 1fr; } }
