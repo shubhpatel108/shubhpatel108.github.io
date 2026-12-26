@@ -69,6 +69,21 @@
     box.addEventListener('close', () => shots[at]?.focus());
   }
 
+  // Work numbers count up when they scroll into view
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const fmt = (v, comma) => comma ? Math.round(v).toLocaleString('en-US') : String(Math.round(v));
+    const counter = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return; counter.unobserve(e.target);
+      const el = e.target, text = el.dataset.final;
+      const m = text.match(/([\d,]+)(?!.*\d)/); if (!m) return;
+      const end = parseInt(m[1].replace(/,/g, ''), 10), comma = m[1].includes(','), pre = text.slice(0, m.index), post = text.slice(m.index + m[1].length);
+      const t0 = performance.now();
+      (function step(t) { const k = Math.min(1, (t - t0) / 1300), v = end * (1 - Math.pow(1 - k, 3));
+        el.textContent = pre + fmt(v, comma) + post; if (k < 1) requestAnimationFrame(step); else el.textContent = text; })(t0);
+    }), { threshold: 0.6 });
+    document.querySelectorAll('.case__stats dt').forEach(dt => { dt.dataset.final = dt.textContent; counter.observe(dt); });
+  }
+
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
