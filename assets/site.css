@@ -792,3 +792,6 @@ body:has(#more) .footer { margin-top: 0; }
 .talks--cards .talk__desc { font-size: 14.5px; line-height: 1.55; color: var(--ink-2); }
 /* About gets the same full-bleed band as Recognition */
 #about { margin-top: 72px; padding-bottom: 88px; background: var(--paper-2); box-shadow: 0 0 0 100vmax var(--paper-2); clip-path: inset(0 -100vmax); }
+.case__src { margin-left: 4px; font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; }
+.case__src:hover { color: var(--accent); }
+.case__src::after { content: none !important; }
