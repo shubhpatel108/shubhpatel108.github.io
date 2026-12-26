@@ -84,6 +84,15 @@
     document.querySelectorAll('.case__stats dt').forEach(dt => { dt.dataset.final = dt.textContent; counter.observe(dt); });
   }
 
+  // portrait drifts a few pixels with the pointer
+  const intro = document.querySelector('.tile--intro'), pimg = document.querySelector('.hero__portrait img');
+  if (intro && pimg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    intro.addEventListener('pointermove', e => { const r = intro.getBoundingClientRect();
+      pimg.style.setProperty('--px', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(1) + 'px');
+      pimg.style.setProperty('--py', (((e.clientY - r.top) / r.height - .5) * 8).toFixed(1) + 'px'); });
+    intro.addEventListener('pointerleave', () => { pimg.style.setProperty('--px', '0px'); pimg.style.setProperty('--py', '0px'); });
+  }
+
   const y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();

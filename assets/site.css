@@ -795,3 +795,12 @@ body:has(#more) .footer { margin-top: 0; }
 .case__src { margin-left: 4px; font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; }
 .case__src:hover { color: var(--accent); }
 .case__src::after { content: none !important; }
+
+/* Hero portrait: soft moving glow behind it, slight pointer drift */
+.hero__portrait { position: relative; isolation: isolate; }
+.hero__portrait::before { content: ""; position: absolute; inset: -18% -22%; z-index: -1; pointer-events: none; filter: blur(40px); opacity: .55;
+  background: conic-gradient(from 0deg, color-mix(in srgb, var(--accent) 35%, transparent), transparent 30%, color-mix(in srgb, #f59e0b 30%, transparent) 55%, transparent 80%, color-mix(in srgb, var(--accent) 35%, transparent));
+  animation: portrait-glow 24s linear infinite; }
+@keyframes portrait-glow { to { transform: rotate(360deg); } }
+.hero__portrait img { transition: transform .6s cubic-bezier(.2,.7,.2,1); transform: translate(var(--px, 0px), var(--py, 0px)); }
+@media (prefers-reduced-motion: reduce) { .hero__portrait::before { animation: none; } .hero__portrait img { transform: none; } }
